@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luyện Tiếng Anh – Theo Phiên Âm</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root {
+    --bg: #f5f7ff;
+    --surface: #ffffff;
+    --surface2: #eef1fb;
+    --border: #c8d0f0;
+    --accent: #2955c8;
+    --accent2: #7c3aed;
+    --green: #059669;
+    --yellow: #d97706;
+    --text: #1a1e3c;
+    --muted: #5a6080;
+    --done: #059669;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    padding: 0 0 60px;
+  }
+
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 40px 24px;
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+  }
+
+  .logo-ipa {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 48px;
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1;
+    letter-spacing: -2px;
+  }
+
+  .header-text h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .header-text p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 4px;
+  }
+
+  .main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 48px 24px 0;
+  }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+    padding-left: 2px;
+  }
+
+  .how-to {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 48px;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .how-to b { color: var(--text); }
+  .how-to span.ipa {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--accent);
+    background: rgba(91,141,238,0.1);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+  }
+
+  .category {
+    margin-bottom: 44px;
+  }
+
+  .category-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .category-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .lessons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 14px;
+  }
+
+  .lesson-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: all 0.18s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .lesson-card:hover {
+    border-color: var(--accent);
+    background: #f0f3ff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(41,85,200,0.12);
+  }
+
+  .lesson-card.available:hover .card-arrow { opacity: 1; transform: translateX(0); }
+
+  .lesson-card.locked {
+    opacity: 0.45;
+    cursor: default;
+    pointer-events: none;
+  }
+
+  .card-ipa {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .card-name {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .card-example {
+    font-size: 11px;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .card-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 20px;
+    background: rgba(41,85,200,0.1);
+    color: var(--accent);
+    border: 1px solid rgba(41,85,200,0.3);
+  }
+
+  .card-badge.done {
+    background: rgba(5,150,105,0.1);
+    color: var(--done);
+    border-color: rgba(5,150,105,0.3);
+  }
+
+  .card-badge.soon {
+    background: rgba(217,119,6,0.08);
+    color: var(--yellow);
+    border-color: rgba(217,119,6,0.25);
+  }
+
+  .card-arrow {
+    position: absolute;
+    bottom: 14px;
+    right: 14px;
+    color: var(--accent);
+    font-size: 18px;
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: all 0.15s;
+  }
+
+  .stats-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 28px;
+    display: flex;
+    gap: 40px;
+    margin-bottom: 48px;
+  }
+
+  .stat { display: flex; flex-direction: column; gap: 2px; }
+  .stat-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .stat-label { font-size: 11px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-ipa">/abc/</div>
+  <div class="header-text">
+    <h1>Luyện Tiếng Anh Theo Phiên Âm</h1>
+    <p>Học từ vựng & câu dịch gắn với âm – luyện phát âm song song ghi nhớ</p>
+  </div>
+</header>
+
+<div class="main">
+
+  <div class="how-to">
+    <b>Cách học:</b> Mỗi bài tập trung vào 1 âm IPA. Học <b>20 từ</b> (đời thường + kỹ thuật), làm <b>40 câu dịch Việt→Anh</b>, nghe phát âm, chú ý nối âm. Thứ tự âm theo <b>BBC Pronunciation / English Pronunciation in Use</b>.
+    Âm đang mở: <span class="ipa">/ɪ/</span> và <span class="ipa">/iː/</span>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-num">2</div><div class="stat-label">Bài đã có</div></div>
+    <div class="stat"><div class="stat-num">44</div><div class="stat-label">Tổng âm IPA</div></div>
+    <div class="stat"><div class="stat-num">80</div><div class="stat-label">Câu dịch mỗi bài</div></div>
+    <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Luyện đọc</div></div>
+  </div>
+
+  <!-- VOWELS SHORT -->
+  <div class="category">
+    <div class="category-title">🔴 Nguyên âm ngắn (Short Vowels)</div>
+    <div class="lessons-grid">
+
+      <a class="lesson-card available" href="lesson_i_short.html">
+        <div class="card-badge">Có ngay</div>
+        <div class="card-ipa">/ɪ/</div>
+        <div class="card-name">Short I</div>
+        <div class="card-example">sit, bit, building</div>
+        <div class="card-arrow">→</div>
+      </a>
+
+      <div class="lesson-card locked">
+        <div class="card-badge soon">Sắp có</div>
+        <div class="card-ipa">/e/</div>
+        <div class="card-name">Short E</div>
+        <div class="card-example">bed, set, level</div>
+      </div>
+
+      <div class="lesson-card locked">
+        <div class="card-badge soon">Sắp có</div>
+        <div class="card-ipa">/æ/</div>
+        <div class="card-name">Flat A</div>
+        <div class="card-example">cat, crack, plan</div>
+      </div>
+
+      <div class="lesson-card locked">
+        <div class="card-badge soon">Sắp có</div>
+        <div class="card-ipa">/ʌ/</div>
+        <div class="card-name">Short U</div>
+        <div class="card-example">cup, mud, cut</div>
+      </div>
+
+      <div class="lesson-card locked">
+        <div class="card-badge soon">Sắp có</div>
+        <div class="card-ipa">/ɒ/</div>
+        <div class="card-name">Short O</div>
+        <div class="card-example">hot, lot, block</div>
+      </div>
+
+      <div class="lesson-card locked">
+        <div class="card-badge soon">Sắp có</div>
+        <div class="card-ipa">/ʊ/</div>
+        <div class="card-name">Short OO</div>
+        <div class="card-example">book, look, hook</div>
+      </div>
+
+      <div class="lesson-card locked">
+        <div class="card-badge soon">Sắp có</div>
+        <div class="card-ipa">/ə/</div>
+        <div class="card-name">Schwa</div>
+        <div class="card-example">a-gain, the, about</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- VOWELS LONG -->
+  <div class="category">
+    <div class="category-title">🔵 Nguyên âm dài (Long Vowels)</div>
+    <div class="lessons-grid">
+
+      <a class="lesson-card available" href="lesson_i_long.html">
+        <div class="card-badge">Có ngay</div>
+        <div class="card-ipa">/iː/</div>
+        <div class="card-name">Long EE</div>
+        <div class="card-example">beat, steel, deep</div>
+        <div class="card-arrow">→</div>
+      </a>
+
+      <div class="lesson-card locked">
+        <div class="card-badge soon">Sắp có</div>
+        <div class="card-ipa">/ɑː/</div>
+        <div class="card-name">Long AH</div>
+        <div class="card-example">car, large, hard</div>
+      </div>
+
+      <div class="lesson-card locked">
+        <div class="card-badge soon">Sắp có</div>
+        <div class="card-ipa">/ɔː/</div>
+        <div class="card-name">Long AW</div>
+        <div class="card-example">core, wall, floor</div>
+      </div>
+
+      <div class="lesson-card locked">
+        <div class="card-badge soon">Sắp có</div>
+        <div class="card-ipa">/uː/</div>
+        <div class="card-name">Long OO</div>
+        <div class="card-example">roof, tool, proof</div>
+      </div>
+
+      <div class="lesson-card locked">
+        <div class="card-badge soon">Sắp có</div>
+        <div class="card-ipa">/ɜː/</div>
+        <div class="card-name">Long ER</div>
+        <div class="card-example">firm, work, earth</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DIPHTHONGS -->
+  <div class="category">
+    <div class="category-title">🟣 Nguyên âm đôi (Diphthongs)</div>
+    <div class="lessons-grid">
+
+      <div class="lesson-card locked">
+        <div class="card-badge soon">Sắp có</div>
+        <div class="card-ipa">/eɪ/</div>
+        <div class="card-name">AY</div>
+        <div class="card-example">make, grade, weight</div>
+      </div>
+
+      <div class="lesson-card locked">
+        <div class="card-badge soon">Sắp có</div>
+        <div class="card-ipa">/aɪ/</div>
+        <div class="card-name">EYE</div>
+        <div class="card-example">site, pile, drive</div>
+      </div>
+
+      <div class="lesson-card locked">
+        <div class="card-badge soon">Sắp có</div>
+        <div class="card-ipa">/ɔɪ/</div>
+        <div class="card-name">OY</div>
+        <div class="card-example">soil, noise, joint</div>
+      </div>
+
+      <div class="lesson-card locked">
+        <div class="card-badge soon">Sắp có</div>
+        <div class="card-ipa">/əʊ/</div>
+        <div class="card-name">OH</div>
+        <div class="card-example">load, slope, zone</div>
+      </div>
+
+      <div class="lesson-card locked">
+        <div class="card-badge soon">Sắp có</div>
+        <div class="card-ipa">/aʊ/</div>
+        <div class="card-name">OW</div>
+        <div class="card-example">ground, found, cloud</div>
+      </div>
+
+      <div class="lesson-card locked">
+        <div class="card-badge soon">Sắp có</div>
+        <div class="card-ipa">/ɪə/</div>
+        <div class="card-name">EAR</div>
+        <div class="card-example">near, pier, tier</div>
+      </div>
+
+      <div class="lesson-card locked">
+        <div class="card-badge soon">Sắp có</div>
+        <div class="card-ipa">/eə/</div>
+        <div class="card-name">AIR</div>
+        <div class="card-example">care, wear, bear</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CONSONANTS -->
+  <div class="category">
+    <div class="category-title">🟢 Phụ âm (Consonants)</div>
+    <div class="lessons-grid">
+
+      <div class="lesson-card locked">
+        <div class="card-badge soon">Sắp có</div>
+        <div class="card-ipa">/p/ /b/</div>
+        <div class="card-name">P & B</div>
+        <div class="card-example">pipe, bolt, pile</div>
+      </div>
+
+      <div class="lesson-card locked">
+        <div class="card-badge soon">Sắp có</div>
+        <div class="card-ipa">/t/ /d/</div>
+        <div class="card-name">T & D</div>
+        <div class="card-example">test, drill, depth</div>
+      </div>
+
+      <div class="lesson-card locked">
+        <div class="card-badge soon">Sắp có</div>
+        <div class="card-ipa">/k/ /g/</div>
+        <div class="card-name">K & G</div>
+        <div class="card-example">core, grade, crack</div>
+      </div>
+
+      <div class="lesson-card locked">
+        <div class="card-badge soon">Sắp có</div>
+        <div class="card-ipa">/f/ /v/</div>
+        <div class="card-name">F & V</div>
+        <div class="card-example">fill, valve, frame</div>
+      </div>
+
+      <div class="lesson-card locked">
+        <div class="card-badge soon">Sắp có</div>
+        <div class="card-ipa">/θ/ /ð/</div>
+        <div class="card-name">TH sounds</div>
+        <div class="card-example">thick, the, depth</div>
+      </div>
+
+      <div class="lesson-card locked">
+        <div class="card-badge soon">Sắp có</div>
+        <div class="card-ipa">/s/ /z/</div>
+        <div class="card-name">S & Z</div>
+        <div class="card-example">set, zone, stress</div>
+      </div>
+
+      <div class="lesson-card locked">
+        <div class="card-badge soon">Sắp có</div>
+        <div class="card-ipa">/ʃ/ /ʒ/</div>
+        <div class="card-name">SH & ZH</div>
+        <div class="card-example">sheet, measure</div>
+      </div>
+
+      <div class="lesson-card locked">
+        <div class="card-badge soon">Sắp có</div>
+        <div class="card-ipa">/tʃ/ /dʒ/</div>
+        <div class="card-name">CH & J</div>
+        <div class="card-example">check, joint, bridge</div>
+      </div>
+
+      <div class="lesson-card locked">
+        <div class="card-badge soon">Sắp có</div>
+        <div class="card-ipa">/m/ /n/ /ŋ/</div>
+        <div class="card-name">Nasals</div>
+        <div class="card-example">mix, nail, ring</div>
+      </div>
+
+      <div class="lesson-card locked">
+        <div class="card-badge soon">Sắp có</div>
+        <div class="card-ipa">/l/ /r/</div>
+        <div class="card-name">L & R</div>
+        <div class="card-example">load, rebar, level</div>
+      </div>
+
+      <div class="lesson-card locked">
+        <div class="card-badge soon">Sắp có</div>
+        <div class="card-ipa">/w/ /j/</div>
+        <div class="card-name">W & Y</div>
+        <div class="card-example">wall, yield, wood</div>
+      </div>
+
+      <div class="lesson-card locked">
+        <div class="card-badge soon">Sắp có</div>
+        <div class="card-ipa">/h/</div>
+        <div class="card-name">H</div>
+        <div class="card-example">hard, hold, height</div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
