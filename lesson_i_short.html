@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Âm /ɪ/ – Short I | Luyện Tiếng Anh</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root {
+    --bg: #f5f7ff;
+    --surface: #ffffff;
+    --surface2: #eef1fb;
+    --border: #c8d0f0;
+    --accent: #2955c8;
+    --accent2: #7c3aed;
+    --green: #34d399;
+    --red: #dc2626;
+    --yellow: #d97706;
+    --text: #1a1e3c;
+    --muted: #5a6080;
+    --card-correct: rgba(5,150,105,0.08);
+    --card-wrong: rgba(220,38,38,0.07);
+    --border-correct: rgba(5,150,105,0.5);
+    --border-wrong: rgba(220,38,38,0.4);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    padding-bottom: 80px;
+  }
+
+  /* HEADER */
+  .top-nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .back-btn {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.15s;
+  }
+  .back-btn:hover { color: var(--accent); }
+
+  .top-nav-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+  }
+
+  .lesson-hero {
+    background: linear-gradient(135deg, #eef1fb 0%, #e8edff 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 40px 32px 32px;
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  .ipa-display {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 72px;
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1;
+    letter-spacing: -2px;
+  }
+
+  .lesson-meta {
+    margin-top: 12px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .meta-tag {
+    background: #f0f3ff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .lesson-tip {
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    max-width: 560px;
+  }
+
+  .lesson-tip b { color: var(--yellow); }
+
+  /* MAIN LAYOUT */
+  .main {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 40px 24px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    margin-top: 44px;
+  }
+
+  .section-header:first-child { margin-top: 0; }
+
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    background: var(--accent);
+    color: #ffffff;
+    font-weight: 600;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .section-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-left: auto;
+  }
+
+  /* WORD TABLE */
+  .words-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  @media (max-width: 600px) {
+    .words-grid { grid-template-columns: 1fr; }
+  }
+
+  .word-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .word-card:hover {
+    border-color: var(--accent);
+    background: #f0f3ff;
+  }
+
+  .word-card.group-daily { border-left: 3px solid var(--accent); }
+  .word-card.group-tech { border-left: 3px solid var(--accent2); }
+
+  .play-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(41,85,200,0.1);
+    border: 1px solid rgba(41,85,200,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: var(--accent);
+    flex-shrink: 0;
+    transition: all 0.15s;
+  }
+
+  .word-card:hover .play-btn {
+    background: var(--accent);
+    color: #ffffff;
+  }
+
+  .word-info { flex: 1; min-width: 0; }
+
+  .word-en {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .word-ipa-small {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 400;
+  }
+
+  .word-highlight {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--yellow);
+    background: rgba(217,119,6,0.08);
+    padding: 0 4px;
+    border-radius: 3px;
+  }
+
+  .word-vi {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .legend {
+    display: flex;
+    gap: 16px;
+    margin-top: 12px;
+    margin-bottom: 4px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+  }
+
+  /* LINKING SOUND BOX */
+  .linking-box {
+    background: rgba(124,58,237,0.06);
+    border: 1px solid rgba(124,58,237,0.22);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 28px;
+  }
+
+  .linking-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 10px;
+  }
+
+  .linking-example {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .linking-example .link {
+    color: var(--accent2);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+
+  .linking-note {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+
+  /* EXERCISE */
+  .exercise-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .ex-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.2s;
+  }
+
+  .ex-card.correct {
+    background: var(--card-correct);
+    border-color: var(--border-correct);
+  }
+
+  .ex-card.wrong {
+    background: var(--card-wrong);
+    border-color: var(--border-wrong);
+  }
+
+  .ex-header {
+    padding: 14px 18px 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .ex-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 600;
+    padding-top: 2px;
+    min-width: 24px;
+  }
+
+  .ex-vi {
+    font-size: 14px;
+    color: var(--text);
+    flex: 1;
+    line-height: 1.5;
+  }
+
+  .ex-vi .word-ref {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .ex-input-row {
+    padding: 0 18px 14px 54px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .ex-input {
+    flex: 1;
+    background: #f0f3ff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 14px;
+    color: var(--text);
+    font-size: 13.5px;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  .ex-input:focus { border-color: var(--accent); }
+  .ex-input.correct { border-color: var(--green); background: rgba(5,150,105,0.07); }
+  .ex-input.wrong { border-color: var(--red); }
+
+  .check-btn {
+    background: var(--accent);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s;
+    white-space: nowrap;
+  }
+
+  .check-btn:hover { opacity: 0.88; }
+  .check-btn:disabled { opacity: 0.4; cursor: default; }
+
+  .speak-btn {
+    background: rgba(41,85,200,0.08);
+    color: var(--accent);
+    border: 1px solid rgba(41,85,200,0.3);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: none;
+  }
+
+  .speak-btn:hover { background: rgba(91,141,238,0.22); }
+  .speak-btn.visible { display: flex; align-items: center; gap: 5px; }
+
+  .ex-answer {
+    padding: 0 18px 14px 54px;
+    display: none;
+  }
+
+  .ex-answer.visible { display: block; }
+
+  .answer-en {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--green);
+    margin-bottom: 2px;
+  }
+
+  .answer-hint {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .answer-hint .hl {
+    color: var(--yellow);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* PROGRESS */
+  .progress-bar-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .progress-track {
+    flex: 1;
+    height: 6px;
+    background: #f0f3ff;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 10px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  .progress-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .score-display {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--green);
+  }
+</style>
+</head>
+<body>
+
+<div class="top-nav">
+  <a href="index.html" class="back-btn">← Trang chủ</a>
+  <span style="color:var(--border)">|</span>
+  <div class="top-nav-title">Bài 01 — Âm <span style="font-family:monospace;color:var(--accent)">/ɪ/</span> Short I</div>
+</div>
+
+<div style="max-width:820px;margin:0 auto;">
+<div class="lesson-hero">
+  <div class="ipa-display">/ɪ/</div>
+  <div class="lesson-meta">
+    <div class="meta-tag">Short I</div>
+    <div class="meta-tag">20 từ vựng</div>
+    <div class="meta-tag">40 câu dịch</div>
+    <div class="meta-tag">Có nối âm</div>
+  </div>
+  <div class="lesson-tip">
+    <b>Phát âm:</b> Giống âm "i" trong tiếng Việt nhưng <b>ngắn và hơi bật</b>. Miệng mở nhỏ, môi không căng. Khác với /iː/ (dài, căng hơn). Hay bị người Việt đọc thành /iː/ — cần chú ý rút ngắn lại.
+  </div>
+</div>
+</div>
+
+<div class="main">
+
+  <!-- SECTION 1: WORDS -->
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <div class="section-title">Từ vựng theo âm /ɪ/</div>
+    <div class="section-sub">Bấm để nghe phát âm</div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div>Đời thường (10 từ)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--accent2)"></div>Kỹ thuật / Nền móng (10 từ)</div>
+  </div>
+
+  <div class="words-grid" id="words-grid"></div>
+
+  <!-- LINKING SOUND -->
+  <div class="section-header">
+    <div class="section-num">2</div>
+    <div class="section-title">Nối âm với /ɪ/</div>
+  </div>
+
+  <div class="linking-box">
+    <div class="linking-title">🔗 Chú ý nối âm</div>
+    <div class="linking-example">
+      "This <span class="link" onclick="speakText('this is it')">is_it</span>" → "ðɪs ɪz_ɪt" — âm /z/ nối sang /ɪ/ nghe như "ðɪs ɪzɪt"
+    </div>
+    <div class="linking-example" style="margin-top:8px">
+      "Fill <span class="link" onclick="speakText('fill it in')">it_in</span>" → /fɪl ɪt_ɪn/ — /t/ nối /ɪ/ nghe như "fɪl ɪtɪn"
+    </div>
+    <div class="linking-note">
+      Khi từ kết thúc bằng phụ âm + từ tiếp theo bắt đầu bằng /ɪ/, hai âm nối liền nhau. Trong bài dịch bên dưới có 2 câu thực hành nối âm — chú ý biểu tượng 🔗.
+    </div>
+  </div>
+
+  <!-- SECTION 3: EXERCISES -->
+  <div class="section-header">
+    <div class="section-num">3</div>
+    <div class="section-title">Bài tập dịch Việt → Anh</div>
+    <div class="section-sub" id="score-label">0 / 40 đúng</div>
+  </div>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="progress-label" id="progress-label">0 / 40</div>
+  </div>
+
+  <div class="exercise-list" id="exercise-list"></div>
+
+</div>
+
+<script>
+// ============ DATA ============
+const words = [
+  // Daily life
+  { en: "sit",      ipa: "/sɪt/",    hl: "s[ɪ]t",   vi: "ngồi",           group: "daily" },
+  { en: "with",     ipa: "/wɪð/",    hl: "w[ɪ]th",  vi: "với, cùng",       group: "daily" },
+  { en: "this",     ipa: "/ðɪs/",    hl: "th[ɪ]s",  vi: "cái này",         group: "daily" },
+  { en: "give",     ipa: "/ɡɪv/",    hl: "g[ɪ]ve",  vi: "cho, đưa",        group: "daily" },
+  { en: "live",     ipa: "/lɪv/",    hl: "l[ɪ]ve",  vi: "sống, sinh sống", group: "daily" },
+  { en: "big",      ipa: "/bɪɡ/",    hl: "b[ɪ]g",   vi: "lớn, to",         group: "daily" },
+  { en: "him",      ipa: "/hɪm/",    hl: "h[ɪ]m",   vi: "anh ấy (túc từ)", group: "daily" },
+  { en: "dinner",   ipa: "/ˈdɪnər/", hl: "d[ɪ]nner",vi: "bữa tối",         group: "daily" },
+  { en: "kitchen",  ipa: "/ˈkɪtʃɪn/",hl: "k[ɪ]tchen",vi:"nhà bếp",         group: "daily" },
+  { en: "visit",    ipa: "/ˈvɪzɪt/", hl: "v[ɪ]s[ɪ]t",vi:"thăm, thăm viếng",group:"daily" },
+  // Technical / foundation
+  { en: "fill",     ipa: "/fɪl/",    hl: "f[ɪ]ll",  vi: "lấp, đắp (đất)", group: "tech" },
+  { en: "limit",    ipa: "/ˈlɪmɪt/", hl: "l[ɪ]m[ɪ]t",vi:"giới hạn, hạn chế",group:"tech" },
+  { en: "mix",      ipa: "/mɪks/",   hl: "m[ɪ]x",   vi: "trộn, phối trộn", group: "tech" },
+  { en: "stiff",    ipa: "/stɪf/",   hl: "st[ɪ]ff", vi: "cứng, độ cứng",  group: "tech" },
+  { en: "thick",    ipa: "/θɪk/",    hl: "th[ɪ]ck", vi: "dày, đậm đặc",   group: "tech" },
+  { en: "brick",    ipa: "/brɪk/",   hl: "br[ɪ]ck", vi: "gạch xây dựng",  group: "tech" },
+  { en: "split",    ipa: "/splɪt/",  hl: "spl[ɪ]t", vi: "tách, nứt",       group: "tech" },
+  { en: "install",  ipa: "/ɪnˈstɔːl/",hl:"[ɪ]nstall",vi:"lắp đặt, cài đặt",group:"tech" },
+  { en: "liquid",   ipa: "/ˈlɪkwɪd/",hl:"l[ɪ]qu[ɪ]d",vi:"chất lỏng",     group: "tech" },
+  { en: "lift",     ipa: "/lɪft/",   hl: "l[ɪ]ft",  vi: "nâng, thang máy", group: "tech" },
+];
+
+const exercises = [
+  // Câu 1-20: từng từ từ danh sách
+  { vi: "Anh ấy đang ngồi trên ghế.", en: "He is sitting on the chair.", note: "" },
+  { vi: "Tôi muốn sống gần trung tâm thành phố.", en: "I want to live near the city center.", note: "" },
+  { vi: "Cái này dành cho anh.", en: "This is for you.", note: "" },
+  { vi: "Cho tôi xem bản vẽ đó.", en: "Give me that drawing.", note: "" },
+  { vi: "Tòa nhà này rất lớn.", en: "This building is very big.", note: "" },
+  { vi: "Hãy gặp anh ấy vào sáng mai.", en: "Meet him tomorrow morning.", note: "" },
+  { vi: "Bữa tối hôm nay có gì?", en: "What is for dinner tonight?", note: "" },
+  { vi: "Nhà bếp cần được nâng cấp.", en: "The kitchen needs to be upgraded.", note: "" },
+  { vi: "Tôi sẽ thăm công trình vào thứ Sáu.", en: "I will visit the site on Friday.", note: "" },
+  { vi: "Làm việc cùng nhau tốt hơn.", en: "Working together is better.", note: "" },
+  // Kỹ thuật
+  { vi: "Lấp đất vào hố đào.", en: "Fill the soil into the trench.", note: "" },
+  { vi: "Chiều dày tường là 20cm.", en: "The wall thickness is 20 cm.", note: "" },
+  { vi: "Trộn bê tông theo đúng tỷ lệ.", en: "Mix the concrete at the correct ratio.", note: "" },
+  { vi: "Bê tông cần đủ độ cứng trước khi tháo ván khuôn.", en: "Concrete must be stiff enough before removing the formwork.", note: "" },
+  { vi: "Lớp gạch đầu tiên phải thẳng hàng.", en: "The first layer of bricks must be aligned.", note: "" },
+  { vi: "Nứt nẻ xảy ra khi đất lún không đều.", en: "Splitting occurs when the ground settles unevenly.", note: "" },
+  { vi: "Lắp đặt hệ thống điện trước khi trát tường.", en: "Install the electrical system before plastering the wall.", note: "" },
+  { vi: "Chất lỏng này dùng để xử lý bề mặt.", en: "This liquid is used to treat the surface.", note: "" },
+  { vi: "Nâng cấu kiện lên bằng cần cẩu.", en: "Lift the structural element with a crane.", note: "" },
+  { vi: "Giới hạn tải trọng của sàn là bao nhiêu?", en: "What is the load limit of the floor?", note: "" },
+  // Câu tổng hợp 21-38
+  { vi: "Kiểm tra xem gạch có bị nứt không.", en: "Check if the bricks are cracked.", note: "" },
+  { vi: "Độ dày của lớp lấp phải đạt 30cm.", en: "The fill layer thickness must reach 30 cm.", note: "" },
+  { vi: "Trộn xi măng với cát và nước.", en: "Mix cement with sand and water.", note: "" },
+  { vi: "Thăm công trường mỗi tuần một lần.", en: "Visit the construction site once a week.", note: "" },
+  { vi: "Ngồi và xem lại bản vẽ kỹ thuật.", en: "Sit down and review the technical drawing.", note: "" },
+  { vi: "Cho tôi biết giới hạn chịu lực của cọc.", en: "Give me the load limit of the pile.", note: "" },
+  { vi: "Hệ thống thang máy cần bảo trì định kỳ.", en: "The lift system needs periodic maintenance.", note: "" },
+  { vi: "Lắp đặt ống nước trước khi đổ bê tông.", en: "Install the pipe before pouring concrete.", note: "" },
+  { vi: "Chất lỏng thấm vào nền đất gây mất ổn định.", en: "Liquid seeping into the ground causes instability.", note: "" },
+  { vi: "Tách biệt khu vực thi công và sinh hoạt.", en: "Split the construction zone from the living area.", note: "" },
+  { vi: "Đây là phòng bếp rất rộng.", en: "This is a very big kitchen.", note: "" },
+  { vi: "Anh ấy sống gần địa điểm xây dựng.", en: "He lives near the construction site.", note: "" },
+  { vi: "Nhà máy sản xuất gạch đặt tại ngoại ô.", en: "The brick factory is located in the suburbs.", note: "" },
+  { vi: "Bê tông dày hơn sẽ chịu lực tốt hơn.", en: "Thicker concrete bears load better.", note: "" },
+  { vi: "Nâng sản lượng lên 20% trong quý này.", en: "Lift the output by 20% this quarter.", note: "" },
+  { vi: "Đi thăm nhà mẫu trước khi quyết định.", en: "Visit the show unit before deciding.", note: "" },
+  { vi: "Bao nhiêu gạch cần để xây bức tường này?", en: "How many bricks are needed to build this wall?", note: "" },
+  { vi: "Tôi làm việc với đội thi công rất tốt.", en: "I work with the construction team very well.", note: "" },
+  // 🔗 Nối âm
+  { vi: "🔗 Lấp nó vào ngay bây giờ. (chú ý: fill it)", en: "Fill it in now.", note: "🔗 Nối âm: 'fill_it' → /fɪl ɪt/ nghe như 'fillɪt'" },
+  { vi: "🔗 Gửi nó cho anh ấy. (chú ý: give it)", en: "Give it to him.", note: "🔗 Nối âm: 'give_it' → /ɡɪv ɪt/ nghe như 'gɪvɪt'" },
+];
+
+// ============ RENDER WORDS ============
+const grid = document.getElementById('words-grid');
+words.forEach(w => {
+  const card = document.createElement('div');
+  card.className = `word-card group-${w.group}`;
+  card.innerHTML = `
+    <div class="play-btn" onclick="speakText('${w.en}')">▶</div>
+    <div class="word-info">
+      <div class="word-en">
+        ${w.en}
+        <span class="word-ipa-small">${w.ipa}</span>
+        <span class="word-highlight">[ɪ]</span>
+      </div>
+      <div class="word-vi">${w.vi}</div>
+    </div>
+  `;
+  card.onclick = () => speakText(w.en);
+  grid.appendChild(card);
+});
+
+// ============ RENDER EXERCISES ============
+let correctCount = 0;
+const list = document.getElementById('exercise-list');
+
+exercises.forEach((ex, i) => {
+  const div = document.createElement('div');
+  div.className = 'ex-card';
+  div.id = `ex-${i}`;
+
+  const isLink = ex.vi.startsWith('🔗');
+
+  div.innerHTML = `
+    <div class="ex-header">
+      <div class="ex-num">${String(i+1).padStart(2,'0')}</div>
+      <div class="ex-vi">${ex.vi}</div>
+    </div>
+    <div class="ex-input-row">
+      <input class="ex-input" id="input-${i}" type="text" placeholder="Nhập bản dịch tiếng Anh..."
+        onkeydown="if(event.key==='Enter') checkAnswer(${i})">
+      <button class="check-btn" id="btn-${i}" onclick="checkAnswer(${i})">Kiểm tra</button>
+      <button class="speak-btn" id="speak-${i}" onclick="speakText('${ex.en.replace(/'/g,"\\'")}')">🔊 Nghe</button>
+    </div>
+    <div class="ex-answer" id="answer-${i}">
+      <div class="answer-en">✓ ${ex.en}</div>
+      ${ex.note ? `<div class="answer-hint">${ex.note}</div>` : ''}
+    </div>
+  `;
+  list.appendChild(div);
+});
+
+// ============ CHECK ANSWER ============
+function normalize(s) {
+  return s.toLowerCase()
+    .replace(/[.,!?]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function checkAnswer(i) {
+  const ex = exercises[i];
+  const input = document.getElementById(`input-${i}`);
+  const card = document.getElementById(`ex-${i}`);
+  const answerDiv = document.getElementById(`answer-${i}`);
+  const btn = document.getElementById(`btn-${i}`);
+  const speakBtn = document.getElementById(`speak-${i}`);
+
+  const userAns = normalize(input.value);
+  const correct = normalize(ex.en);
+
+  answerDiv.classList.add('visible');
+  speakBtn.classList.add('visible');
+  btn.disabled = true;
+  input.disabled = true;
+
+  if (userAns === correct) {
+    card.classList.add('correct');
+    input.classList.add('correct');
+    correctCount++;
+  } else {
+    card.classList.add('wrong');
+    input.classList.add('wrong');
+  }
+
+  updateProgress();
+}
+
+function updateProgress() {
+  const total = exercises.length;
+  const done = document.querySelectorAll('.ex-card.correct, .ex-card.wrong').length;
+  const pct = Math.round(done / total * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-label').textContent = `${done} / ${total}`;
+  document.getElementById('score-label').textContent = `${correctCount} / ${done} đúng`;
+}
+
+// ============ TTS ============
+function speakText(text) {
+  if (!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-GB';
+  utter.rate = 0.88;
+  window.speechSynthesis.speak(utter);
+}
+</script>
+
+</body>
+</html>
