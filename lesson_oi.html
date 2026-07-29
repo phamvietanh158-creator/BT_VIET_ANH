@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Âm /ɔɪ/ – OY | Luyện Tiếng Anh</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap');
+  :root {
+    --bg:#f5f7ff;--surface:#fff;--border:#c8d0f0;
+    --accent:#065f46;--accent2:#9a3412;
+    --green:#059669;--red:#dc2626;--yellow:#d97706;
+    --text:#1a1e3c;--muted:#5a6080;
+    --card-correct:rgba(5,150,105,.08);--card-wrong:rgba(220,38,38,.07);
+    --border-correct:rgba(5,150,105,.5);--border-wrong:rgba(220,38,38,.4);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;padding-bottom:80px;}
+  .top-nav{background:#fff;border-bottom:1px solid var(--border);padding:14px 32px;display:flex;align-items:center;gap:16px;}
+  .back-btn{color:var(--muted);text-decoration:none;font-size:13px;display:flex;align-items:center;gap:6px;transition:color .15s;}
+  .back-btn:hover{color:var(--accent);}
+  .top-nav-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;}
+  .lesson-hero{background:linear-gradient(135deg,#ecfdf5 0%,#d1fae5 100%);border-bottom:1px solid #6ee7b7;padding:40px 32px 32px;max-width:820px;margin:0 auto;}
+  .ipa-display{font-family:'JetBrains Mono',monospace;font-size:72px;font-weight:600;color:var(--accent);line-height:1;letter-spacing:-2px;}
+  .diphthong-arrow{font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--muted);margin-top:6px;}
+  .lesson-meta{margin-top:12px;display:flex;gap:16px;flex-wrap:wrap;}
+  .meta-tag{background:#ecfdf5;border:1px solid #6ee7b7;border-radius:20px;padding:4px 12px;font-size:12px;color:var(--muted);}
+  .lesson-tip{margin-top:16px;font-size:13px;color:var(--muted);line-height:1.7;max-width:580px;}
+  .lesson-tip b{color:var(--accent);}
+  .mouth-tip{margin-top:14px;background:rgba(6,95,70,.05);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:10px 16px;font-size:13px;color:var(--muted);line-height:1.6;max-width:540px;}
+  .mouth-tip b{color:var(--text);}
+  .glide-box{margin-top:16px;background:rgba(6,95,70,.05);border:1px solid rgba(6,95,70,.2);border-radius:10px;padding:16px 18px;display:inline-flex;align-items:center;gap:20px;flex-wrap:wrap;}
+  .glide-step{display:flex;flex-direction:column;align-items:center;gap:4px;}
+  .glide-ipa{font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:600;color:var(--accent);}
+  .glide-label{font-size:11px;color:var(--muted);}
+  .glide-arrow{font-size:22px;color:var(--muted);}
+  .main{max-width:820px;margin:0 auto;padding:40px 24px;}
+  .section-header{display:flex;align-items:center;gap:10px;margin-bottom:20px;margin-top:44px;}
+  .section-header:first-child{margin-top:0;}
+  .section-num{font-family:'JetBrains Mono',monospace;font-size:11px;background:var(--accent);color:#fff;font-weight:600;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+  .section-title{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;color:var(--text);}
+  .section-sub{font-size:12px;color:var(--muted);margin-left:auto;}
+  .legend{display:flex;gap:16px;margin-top:12px;margin-bottom:4px;}
+  .legend-item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);}
+  .legend-dot{width:10px;height:10px;border-radius:2px;}
+  .words-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+  @media(max-width:600px){.words-grid{grid-template-columns:1fr;}}
+  .word-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px 16px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all .15s;}
+  .word-card:hover{border-color:var(--accent);background:#ecfdf5;}
+  .word-card.group-daily{border-left:3px solid var(--accent);}
+  .word-card.group-tech{border-left:3px solid var(--accent2);}
+  .play-btn{width:30px;height:30px;border-radius:50%;background:rgba(6,95,70,.1);border:1px solid rgba(6,95,70,.3);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--accent);flex-shrink:0;transition:all .15s;}
+  .word-card:hover .play-btn{background:var(--accent);color:#fff;}
+  .word-info{flex:1;min-width:0;}
+  .word-en{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:600;color:var(--text);display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;}
+  .word-ipa-small{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent);font-weight:400;}
+  .word-highlight{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--yellow);background:rgba(217,119,6,.1);padding:0 4px;border-radius:3px;}
+  .word-vi{font-size:12px;color:var(--muted);margin-top:2px;}
+  .linking-box{background:rgba(154,52,18,.05);border:1px solid rgba(154,52,18,.2);border-radius:10px;padding:18px 20px;margin-bottom:28px;}
+  .linking-title{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--accent2);margin-bottom:10px;}
+  .linking-example{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--text);margin-bottom:4px;}
+  .linking-example .link{color:var(--accent2);text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
+  .linking-note{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5;}
+  .progress-bar-wrap{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px 20px;margin-bottom:32px;display:flex;align-items:center;gap:16px;}
+  .progress-track{flex:1;height:6px;background:#eef1fb;border-radius:10px;overflow:hidden;}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:10px;transition:width .4s ease;width:0%;}
+  .progress-label{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted);white-space:nowrap;}
+  .exercise-list{display:flex;flex-direction:column;gap:14px;}
+  .ex-card{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:all .2s;}
+  .ex-card.correct{background:var(--card-correct);border-color:var(--border-correct);}
+  .ex-card.wrong{background:var(--card-wrong);border-color:var(--border-wrong);}
+  .ex-header{padding:14px 18px 12px;display:flex;align-items:flex-start;gap:12px;}
+  .ex-num{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);font-weight:600;padding-top:2px;min-width:24px;}
+  .ex-vi{font-size:14px;color:var(--text);flex:1;line-height:1.5;}
+  .ex-input-row{padding:0 18px 14px 54px;display:flex;gap:10px;align-items:center;}
+  .ex-input{flex:1;background:#f0f3ff;border:1px solid var(--border);border-radius:8px;padding:9px 14px;color:var(--text);font-size:13.5px;font-family:'Inter',sans-serif;outline:none;transition:border-color .15s;}
+  .ex-input:focus{border-color:var(--accent);}
+  .ex-input.correct{border-color:var(--green);background:rgba(5,150,105,.06);}
+  .ex-input.wrong{border-color:var(--red);}
+  .check-btn{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:9px 18px;font-size:13px;font-weight:600;cursor:pointer;transition:opacity .15s;white-space:nowrap;}
+  .check-btn:hover{opacity:.85;}
+  .check-btn:disabled{opacity:.35;cursor:default;}
+  .speak-btn{background:rgba(6,95,70,.08);color:var(--accent);border:1px solid rgba(6,95,70,.25);border-radius:8px;padding:8px 12px;font-size:13px;cursor:pointer;transition:all .15s;display:none;}
+  .speak-btn:hover{background:rgba(6,95,70,.15);}
+  .speak-btn.visible{display:flex;align-items:center;gap:5px;}
+  .ex-answer{padding:0 18px 14px 54px;display:none;}
+  .ex-answer.visible{display:block;}
+  .answer-en{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;color:var(--green);margin-bottom:2px;}
+  .answer-hint{font-size:12px;color:var(--muted);margin-top:4px;}
+</style>
+</head>
+<body>
+<div class="top-nav">
+  <a href="index.html" class="back-btn">← Trang chủ</a>
+  <span style="color:var(--border)">|</span>
+  <div class="top-nav-title">Bài 13 — Âm <span style="font-family:monospace;color:var(--accent)">/ɔɪ/</span> Diphthong OY</div>
+</div>
+
+<div style="max-width:820px;margin:0 auto;">
+<div class="lesson-hero">
+  <div class="ipa-display">/ɔɪ/</div>
+  <div class="diphthong-arrow">nguyên âm đôi — trượt từ /ɔː/ → /ɪ/</div>
+  <div class="lesson-meta">
+    <div class="meta-tag">Diphthong</div>
+    <div class="meta-tag">20 từ vựng</div>
+    <div class="meta-tag">40 câu dịch</div>
+    <div class="meta-tag">Có nối âm</div>
+  </div>
+  <div class="lesson-tip">
+    <b>Phát âm:</b> Bắt đầu ở /ɔː/ (môi tròn, mở vừa) rồi <b>trượt lên /ɪ/</b> (miệng hẹp dần, môi bớt tròn). Viết là <b>oi</b> (soil, noise, point) hoặc <b>oy</b> (boy, employ, destroy). Đây là âm <b>rất ít gặp trong tiếng Việt</b> nên người học hay đọc thành "oi" phẳng — cần chú ý bắt đầu bằng /ɔː/ tròn môi trước.
+  </div>
+  <div class="mouth-tip">
+    <b>Mẹo nhớ:</b> Đọc "oi" tiếng Việt (như "ôi") nhưng <b>bắt đầu tròn môi như khi nói "o" tròn</b> rồi kéo lên "i". Luyện: <b>boy → bɔɪ</b>, <b>soil → sɔɪl</b>. Cảm nhận môi tròn ở đầu — đó là điểm khác với "oi" tiếng Việt thẳng.
+  </div>
+  <div class="glide-box">
+    <div class="glide-step"><div class="glide-ipa">/ɔː/</div><div class="glide-label">Bắt đầu — tròn môi</div></div>
+    <div class="glide-arrow">⟶</div>
+    <div class="glide-step"><div class="glide-ipa">/ɪ/</div><div class="glide-label">Trượt lên — hẹp dần</div></div>
+    <div style="width:1px;background:rgba(6,95,70,.2);align-self:stretch;"></div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--accent);align-self:center;">/ɔɪ/ = "ôi" tròn</div>
+  </div>
+</div>
+</div>
+
+<div class="main">
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <div class="section-title">Từ vựng theo âm /ɔɪ/</div>
+    <div class="section-sub">Bấm để nghe phát âm</div>
+  </div>
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div>Đời thường (10 từ)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--accent2)"></div>Kỹ thuật / Nền móng (10 từ)</div>
+  </div>
+  <div class="words-grid" id="words-grid"></div>
+
+  <div class="section-header">
+    <div class="section-num">2</div>
+    <div class="section-title">Nối âm với /ɔɪ/</div>
+  </div>
+  <div class="linking-box">
+    <div class="linking-title">🔗 Chú ý nối âm</div>
+    <div class="linking-example">"Joint <span class="link" onclick="speakText('joint inspection')">inspection</span>" → /dʒɔɪnt_ɪnˈspekʃən/ — /t/ nối /ɪ/ nghe như "joint-inspection" liền mạch</div>
+    <div class="linking-example" style="margin-top:8px;">"Destroy <span class="link" onclick="speakText('destroy it')">it</span>" → /dɪˈstrɔɪ_ɪt/ — /ɔɪ/ cuối từ + nguyên âm → glide /j/ nối: "destroy-y-it"</div>
+    <div class="linking-note">Khi /ɔɪ/ đứng cuối từ (destroy, employ, enjoy) và từ tiếp theo bắt đầu nguyên âm → thêm <b>glide /j/</b> nối, giống /eɪ/ đã học. Khi kết thúc phụ âm (joint, point, noise) → nối phụ âm bình thường.</div>
+  </div>
+
+  <div class="section-header">
+    <div class="section-num">3</div>
+    <div class="section-title">Bài tập dịch Việt → Anh</div>
+    <div class="section-sub" id="score-label">0 / 40 đúng</div>
+  </div>
+  <div class="progress-bar-wrap">
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="progress-label" id="progress-label">0 / 40</div>
+  </div>
+  <div class="exercise-list" id="exercise-list"></div>
+</div>
+
+<script>
+const words = [
+  // Daily
+  {en:"boy",     ipa:"/bɔɪ/",      vi:"cậu bé, nam",             group:"daily"},
+  {en:"noise",   ipa:"/nɔɪz/",     vi:"tiếng ồn, ồn ào",         group:"daily"},
+  {en:"choice",  ipa:"/tʃɔɪs/",    vi:"sự lựa chọn",             group:"daily"},
+  {en:"voice",   ipa:"/vɔɪs/",     vi:"giọng nói, phát biểu",    group:"daily"},
+  {en:"enjoy",   ipa:"/ɪnˈdʒɔɪ/",  vi:"thích, tận hưởng",        group:"daily"},
+  {en:"point",   ipa:"/pɔɪnt/",    vi:"điểm, chỉ ra, mũi nhọn",  group:"daily"},
+  {en:"avoid",   ipa:"/əˈvɔɪd/",   vi:"tránh, tránh né",         group:"daily"},
+  {en:"destroy", ipa:"/dɪˈstrɔɪ/", vi:"phá hủy, phá hoại",       group:"daily"},
+  {en:"employ",  ipa:"/ɪmˈplɔɪ/",  vi:"thuê, sử dụng (nhân lực)",group:"daily"},
+  {en:"royal",   ipa:"/ˈrɔɪəl/",   vi:"hoàng gia, cấp cao",      group:"daily"},
+  // Tech
+  {en:"soil",    ipa:"/sɔɪl/",     vi:"đất, đất nền",            group:"tech"},
+  {en:"joint",   ipa:"/dʒɔɪnt/",   vi:"mối nối, khe nối",        group:"tech"},
+  {en:"void",    ipa:"/vɔɪd/",     vi:"lỗ rỗng, khoảng trống",   group:"tech"},
+  {en:"moisture",ipa:"/ˈmɔɪstʃər/",vi:"độ ẩm",                   group:"tech"},
+  {en:"topsoil", ipa:"/ˈtɒpsɔɪl/", vi:"lớp đất mặt",             group:"tech"},
+  {en:"exploit", ipa:"/ɪkˈsplɔɪt/",vi:"khai thác",               group:"tech"},
+  {en:"coil",    ipa:"/kɔɪl/",     vi:"cuộn, vòng xoắn",         group:"tech"},
+  {en:"foil",    ipa:"/fɔɪl/",     vi:"lá (kim loại), tấm mỏng", group:"tech"},
+  {en:"hoist",   ipa:"/hɔɪst/",    vi:"tời, pa lăng, nâng",      group:"tech"},
+  {en:"alloy",   ipa:"/ˈælɔɪ/",    vi:"hợp kim",                 group:"tech"},
+];
+
+const exercises = [
+  {vi:"Tiếng ồn từ công trường ảnh hưởng đến khu dân cư.",  en:"Noise from the construction site affects the residential area.",note:""},
+  {vi:"Tránh để nước đọng trên mặt bê tông mới đổ.",        en:"Avoid letting water pool on freshly poured concrete.",  note:""},
+  {vi:"Lựa chọn loại cọc phụ thuộc vào điều kiện địa chất.",en:"The choice of pile type depends on the geological conditions.",note:""},
+  {vi:"Mối nối thi công phải đặt đúng vị trí thiết kế.",    en:"Construction joints must be placed in the correct design positions.",note:""},
+  {vi:"Lỗ rỗng trong bê tông làm giảm khả năng chịu lực.",  en:"Voids in concrete reduce its load-bearing capacity.",   note:""},
+  {vi:"Độ ẩm của đất ảnh hưởng đến kết quả đầm nén.",       en:"Soil moisture affects the compaction test results.",    note:""},
+  {vi:"Bóc bỏ lớp đất mặt hữu cơ trước khi đắp nền.",      en:"Remove the organic topsoil before placing the fill.",   note:""},
+  {vi:"Khai thác đá làm cốt liệu cho bê tông.",             en:"Exploit rock to use as aggregate for concrete.",        note:""},
+  {vi:"Cuộn thép dự ứng lực căng sau khi bê tông đủ cứng.", en:"Post-tension steel coils after the concrete is strong enough.",note:""},
+  {vi:"Tời nâng vật liệu lên tầng cao.",                    en:"The hoist lifts materials to the upper floors.",        note:""},
+  // Kỹ thuật
+  {vi:"Đất nền phải đạt độ chặt thiết kế.",                 en:"The foundation soil must reach the design compaction level.",note:""},
+  {vi:"Khe co giãn ngăn nứt do biến dạng nhiệt.",           en:"Expansion joints prevent cracking due to thermal deformation.",note:""},
+  {vi:"Hợp kim nhôm dùng trong kết cấu nhẹ.",               en:"Aluminium alloy is used in lightweight structures.",    note:""},
+  {vi:"Tấm nhôm lá ốp mặt ngoài tòa nhà.",                  en:"Aluminium foil panels clad the exterior of the building.",note:""},
+  {vi:"Độ ẩm tự nhiên của đất cần đo tại hiện trường.",     en:"The natural soil moisture must be measured on site.",   note:""},
+  {vi:"Phá hủy kết cấu cũ cần kiểm soát an toàn.",          en:"Destroying old structures requires safety controls.",   note:""},
+  {vi:"Tuyển dụng đủ nhân công cho mùa cao điểm.",          en:"Employ enough workers for the peak season.",           note:""},
+  {vi:"Tránh đặt mối nối ở vùng chịu ứng suất cao.",        en:"Avoid placing joints in high-stress zones.",           note:""},
+  {vi:"Chỉ ra vị trí xảy ra lún không đều trên sơ đồ.",     en:"Point out where uneven settlement occurs on the diagram.",note:""},
+  {vi:"Lớp đất mặt phải được tách riêng để tái sử dụng.",   en:"The topsoil must be kept separate for reuse.",         note:""},
+  // Tổng hợp
+  {vi:"Mối nối thi công phải được làm sạch trước khi đổ tiếp.",en:"Construction joints must be cleaned before the next pour.",note:""},
+  {vi:"Đất yếu có độ ẩm cao khó đầm chặt.",                 en:"Soft soil with high moisture is difficult to compact.", note:""},
+  {vi:"Tiếng ồn thi công ban đêm bị cấm theo quy định.",    en:"Construction noise at night is prohibited by regulation.",note:""},
+  {vi:"Lỗ rỗng trong cọc do tách nước khi đổ bê tông.",     en:"Voids in piles are caused by water separation during pouring.",note:""},
+  {vi:"Hợp kim thép chịu ăn mòn tốt hơn thép thường.",      en:"Steel alloy resists corrosion better than plain steel.", note:""},
+  {vi:"Tời cần được kiểm tra tải trọng an toàn mỗi năm.",   en:"The hoist must have its safe load tested every year.",  note:""},
+  {vi:"Phân tích điểm phá hoại trong nền đất yếu.",          en:"Analyse the failure point in soft soil foundations.",   note:""},
+  {vi:"Cuộn dây thép phải bảo quản khô ráo.",               en:"Steel wire coils must be stored in dry conditions.",    note:""},
+  {vi:"Lựa chọn phương pháp xử lý nền phù hợp nhất.",       en:"Choose the most suitable ground treatment method.",     note:""},
+  {vi:"Khai thác cát từ lòng sông cần giấy phép.",           en:"Exploiting sand from riverbeds requires a permit.",     note:""},
+  {vi:"Tránh đặt cọc gần đường ống ngầm hiện hữu.",         en:"Avoid placing piles near existing underground pipes.",   note:""},
+  {vi:"Mối hàn mối nối cọc phải kiểm tra bằng siêu âm.",    en:"Pile joint welds must be tested by ultrasound.",       note:""},
+  {vi:"Độ ẩm tối ưu để đầm nén đạt hiệu quả cao nhất.",     en:"The optimum moisture for compaction gives the best result.",note:""},
+  {vi:"Lớp tấm chống thấm lá nhôm dán dưới sàn mái.",       en:"An aluminium foil waterproof layer is bonded under the roof slab.",note:""},
+  {vi:"Lên tiếng về vấn đề an toàn với cấp trên ngay.",     en:"Raise your voice about safety issues with supervisors immediately.",note:""},
+  {vi:"Phá hủy kết cấu gần nhà dân phải làm từng phần.",    en:"Destroying structures near houses must be done in stages.",note:""},
+  {vi:"Hợp kim nhôm nhẹ hơn thép 3 lần nhưng đủ bền.",      en:"Aluminium alloy is 3 times lighter than steel but strong enough.",note:""},
+  {vi:"Chỉ tiêu độ ẩm tối ưu xác định qua thí nghiệm Proctor.",en:"The optimum moisture is determined by the Proctor test.",note:""},
+  // 🔗
+  {vi:"🔗 Kiểm tra mối nối chung. (chú ý: joint inspection)", en:"Joint inspection is needed.",  note:"🔗 Nối âm: 'joint_inspection' → /dʒɔɪnt_ɪn/ → nghe liền: 'joint-inspection'"},
+  {vi:"🔗 Phá hủy nó đi. (glide /j/: destroy it)",           en:"Destroy it now.",              note:"🔗 Glide /j/: 'destroy_it' → /dɪˈstrɔɪ_ɪt/ → thêm /j/: 'destroy-y-it'"},
+];
+
+const grid=document.getElementById('words-grid');
+words.forEach(w=>{
+  const c=document.createElement('div');
+  c.className=`word-card group-${w.group}`;
+  c.innerHTML=`<div class="play-btn">▶</div><div class="word-info"><div class="word-en">${w.en} <span class="word-ipa-small">${w.ipa}</span> <span class="word-highlight">[ɔɪ]</span></div><div class="word-vi">${w.vi}</div></div>`;
+  c.onclick=()=>speakText(w.en);
+  grid.appendChild(c);
+});
+let correctCount=0;
+const list=document.getElementById('exercise-list');
+exercises.forEach((ex,i)=>{
+  const div=document.createElement('div');
+  div.className='ex-card';
+  div.innerHTML=`
+    <div class="ex-header"><div class="ex-num">${String(i+1).padStart(2,'0')}</div><div class="ex-vi">${ex.vi}</div></div>
+    <div class="ex-input-row">
+      <input class="ex-input" id="input-${i}" type="text" placeholder="Nhập bản dịch tiếng Anh..." onkeydown="if(event.key==='Enter')checkAnswer(${i})">
+      <button class="check-btn" id="btn-${i}" onclick="checkAnswer(${i})">Kiểm tra</button>
+      <button class="speak-btn" id="speak-${i}" onclick="speakText('${ex.en.replace(/'/g,"\\'")}')">🔊 Nghe</button>
+    </div>
+    <div class="ex-answer" id="answer-${i}">
+      <div class="answer-en">✓ ${ex.en}</div>
+      ${ex.note?`<div class="answer-hint">${ex.note}</div>`:''}
+    </div>`;
+  list.appendChild(div);
+});
+function normalize(s){return s.toLowerCase().replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();}
+function checkAnswer(i){
+  const ex=exercises[i],input=document.getElementById(`input-${i}`),card=input.closest('.ex-card');
+  const ans=document.getElementById(`answer-${i}`),btn=document.getElementById(`btn-${i}`),sp=document.getElementById(`speak-${i}`);
+  ans.classList.add('visible');sp.classList.add('visible');btn.disabled=true;input.disabled=true;
+  if(normalize(input.value)===normalize(ex.en)){card.classList.add('correct');input.classList.add('correct');correctCount++;}
+  else{card.classList.add('wrong');input.classList.add('wrong');}
+  updateProgress();
+}
+function updateProgress(){
+  const done=document.querySelectorAll('.ex-card.correct,.ex-card.wrong').length,total=exercises.length;
+  document.getElementById('progress-fill').style.width=Math.round(done/total*100)+'%';
+  document.getElementById('progress-label').textContent=`${done} / ${total}`;
+  document.getElementById('score-label').textContent=`${correctCount} / ${done} đúng`;
+}
+function speakText(t){
+  if(!window.speechSynthesis)return;
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=0.88;
+  window.speechSynthesis.speak(u);
+}
+</script>
+</body>
+</html>

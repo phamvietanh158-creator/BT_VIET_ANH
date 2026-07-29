@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phụ âm /l/ & /r/ | Luyện Tiếng Anh</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap');
+  :root {
+    --bg:#f5f7ff;--surface:#fff;--border:#c8d0f0;
+    --accent:#2563eb;--accent2:#be185d;
+    --green:#059669;--red:#dc2626;--yellow:#d97706;
+    --text:#1a1e3c;--muted:#5a6080;
+    --card-correct:rgba(5,150,105,.08);--card-wrong:rgba(220,38,38,.07);
+    --border-correct:rgba(5,150,105,.5);--border-wrong:rgba(220,38,38,.4);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;padding-bottom:80px;}
+  .top-nav{background:#fff;border-bottom:1px solid var(--border);padding:14px 32px;display:flex;align-items:center;gap:16px;}
+  .back-btn{color:var(--muted);text-decoration:none;font-size:13px;display:flex;align-items:center;gap:6px;transition:color .15s;}
+  .back-btn:hover{color:var(--accent);}
+  .top-nav-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;}
+  .lesson-hero{background:linear-gradient(135deg,#dbeafe 0%,#fce7f3 100%);border-bottom:1px solid #93c5fd;padding:40px 32px 32px;max-width:820px;margin:0 auto;}
+  .ipa-display{font-family:'JetBrains Mono',monospace;font-size:72px;font-weight:600;line-height:1;letter-spacing:-2px;}
+  .ipa-l{color:var(--accent);}  .ipa-r{color:var(--accent2);}  .ipa-sep{color:var(--muted);margin:0 8px;}
+  .consonant-tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted);margin-top:8px;}
+  .lesson-meta{margin-top:12px;display:flex;gap:16px;flex-wrap:wrap;}
+  .meta-tag{border-radius:20px;padding:4px 12px;font-size:12px;color:var(--muted);}
+  .meta-l{background:#dbeafe;border:1px solid #93c5fd;}
+  .meta-r{background:#fce7f3;border:1px solid #f9a8d4;}
+  .lesson-tip{margin-top:16px;font-size:13px;color:var(--muted);line-height:1.7;max-width:640px;}
+  .lesson-tip b{color:var(--text);}
+  .pair-box{margin-top:16px;display:flex;gap:16px;flex-wrap:wrap;}
+  .pair-card{flex:1;min-width:220px;border-radius:12px;padding:18px 20px;}
+  .pair-card.l-card{background:rgba(37,99,235,.06);border:1px solid rgba(37,99,235,.25);}
+  .pair-card.r-card{background:rgba(190,24,93,.06);border:1px solid rgba(190,24,93,.25);}
+  .pair-ipa{font-family:'JetBrains Mono',monospace;font-size:36px;font-weight:700;margin-bottom:6px;}
+  .pair-ipa.l{color:var(--accent);}  .pair-ipa.r{color:var(--accent2);}
+  .pair-name{font-size:13px;font-weight:600;margin-bottom:4px;}
+  .pair-desc{font-size:12px;color:var(--muted);line-height:1.5;}
+  .pair-eg{font-family:'JetBrains Mono',monospace;font-size:12px;margin-top:8px;padding:6px 10px;border-radius:6px;}
+  .pair-eg.l{background:rgba(37,99,235,.08);color:var(--accent);}
+  .pair-eg.r{background:rgba(190,24,93,.08);color:var(--accent2);}
+  .main{max-width:820px;margin:0 auto;padding:40px 24px;}
+  .section-header{display:flex;align-items:center;gap:10px;margin-bottom:20px;margin-top:44px;}
+  .section-header:first-child{margin-top:0;}
+  .section-num{font-family:'JetBrains Mono',monospace;font-size:11px;background:var(--accent);color:#fff;font-weight:600;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+  .section-title{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;}
+  .section-sub{font-size:12px;color:var(--muted);margin-left:auto;}
+  .legend{display:flex;gap:16px;margin-top:12px;margin-bottom:4px;}
+  .legend-item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);}
+  .legend-dot{width:10px;height:10px;border-radius:2px;}
+  .words-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+  @media(max-width:600px){.words-grid{grid-template-columns:1fr;}}
+  .word-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px 16px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all .15s;}
+  .word-card.l-word{border-left:3px solid var(--accent);}
+  .word-card.r-word{border-left:3px solid var(--accent2);}
+  .word-card.l-word:hover{border-color:var(--accent);background:#dbeafe;}
+  .word-card.r-word:hover{border-color:var(--accent2);background:#fce7f3;}
+  .play-btn{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;transition:all .15s;}
+  .l-word .play-btn{background:rgba(37,99,235,.1);border:1px solid rgba(37,99,235,.3);color:var(--accent);}
+  .r-word .play-btn{background:rgba(190,24,93,.1);border:1px solid rgba(190,24,93,.3);color:var(--accent2);}
+  .l-word:hover .play-btn{background:var(--accent);color:#fff;}
+  .r-word:hover .play-btn{background:var(--accent2);color:#fff;}
+  .word-info{flex:1;min-width:0;}
+  .word-en{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:600;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;}
+  .word-ipa-small{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:400;}
+  .l-ipa{color:var(--accent);}  .r-ipa{color:var(--accent2);}
+  .word-highlight{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--yellow);background:rgba(217,119,6,.1);padding:0 4px;border-radius:3px;}
+  .word-vi{font-size:12px;color:var(--muted);margin-top:2px;}
+  .progress-bar-wrap{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px 20px;margin-bottom:32px;display:flex;align-items:center;gap:16px;}
+  .progress-track{flex:1;height:6px;background:#eef1fb;border-radius:10px;overflow:hidden;}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:10px;transition:width .4s ease;width:0%;}
+  .progress-label{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted);white-space:nowrap;}
+  .exercise-list{display:flex;flex-direction:column;gap:14px;}
+  .ex-card{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:all .2s;}
+  .ex-card.correct{background:var(--card-correct);border-color:var(--border-correct);}
+  .ex-card.wrong{background:var(--card-wrong);border-color:var(--border-wrong);}
+  .ex-header{padding:14px 18px 12px;display:flex;align-items:flex-start;gap:12px;}
+  .ex-num{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);font-weight:600;padding-top:2px;min-width:24px;}
+  .ex-vi{font-size:14px;flex:1;line-height:1.5;}
+  .ex-input-row{padding:0 18px 14px 54px;display:flex;gap:10px;align-items:center;}
+  .ex-input{flex:1;background:#f0f3ff;border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-size:13.5px;font-family:'Inter',sans-serif;outline:none;transition:border-color .15s;}
+  .ex-input:focus{border-color:var(--accent);}
+  .ex-input.correct{border-color:var(--green);background:rgba(5,150,105,.06);}
+  .ex-input.wrong{border-color:var(--red);}
+  .check-btn{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:9px 18px;font-size:13px;font-weight:600;cursor:pointer;transition:opacity .15s;white-space:nowrap;}
+  .check-btn:hover{opacity:.85;} .check-btn:disabled{opacity:.5;cursor:default;}
+  .speak-btn{display:none;background:rgba(37,99,235,.12);color:var(--accent);border:1px solid rgba(37,99,235,.3);border-radius:8px;padding:9px 14px;font-size:13px;cursor:pointer;white-space:nowrap;}
+  .speak-btn.visible{display:block;}
+  .ex-answer{max-height:0;overflow:hidden;transition:max-height .3s;background:rgba(5,150,105,.02);border-top:1px solid transparent;}
+  .ex-answer.visible{max-height:200px;border-top-color:var(--border-correct);padding:14px 18px;}
+  .answer-en{color:var(--green);font-size:13.5px;font-weight:600;}
+  .answer-hint{font-size:11px;color:var(--muted);margin-top:8px;padding-top:8px;border-top:1px solid rgba(5,150,105,.2);line-height:1.6;}
+  .score-info{text-align:center;padding:12px 0;font-size:13px;color:var(--muted);}
+</style>
+</head>
+<body>
+<div class="top-nav">
+  <a href="index.html" class="back-btn">← Quay lại</a>
+  <div class="top-nav-title">Bài 27: Phụ âm /l/ & /r/ — Lỗi phổ biến nhất của người Việt</div>
+</div>
+<div class="lesson-hero">
+  <div class="ipa-display"><span class="ipa-l">/l/</span><span class="ipa-sep">&</span><span class="ipa-r">/r/</span></div>
+  <div class="consonant-tag">Phụ âm — Lateral Approximant & Rhotic Approximant</div>
+  <div class="lesson-meta">
+    <div class="meta-tag meta-l">/l/ — Lưỡi chạm nướu, thoát hai bên</div>
+    <div class="meta-tag meta-r">/r/ — Lưỡi cong lên, không chạm</div>
+  </div>
+  <div class="lesson-tip">
+    <b>/l/:</b> Đầu lưỡi chạm nướu răng trên, hơi thoát hai bên lưỡi. Ví dụ: <b>level, load, pile</b><br>
+    <b>/r/:</b> Lưỡi cong lên gần vòm họng, không chạm vào đâu, môi hơi tròn. Ví dụ: <b>rebar, rock, pressure</b><br>
+    ⚠️ <b>Lỗi người Việt:</b> Hay đọc /r/ thành /l/ hoặc ngược lại — cần luyện tập nhiều.
+  </div>
+  <div class="pair-box">
+    <div class="pair-card l-card">
+      <div class="pair-ipa l">/l/</div>
+      <div class="pair-name">Lateral</div>
+      <div class="pair-desc">Đầu lưỡi chạm nướu. Hơi thoát ra hai bên lưỡi.</div>
+      <div class="pair-eg l">level, load, pile</div>
+    </div>
+    <div class="pair-card r-card">
+      <div class="pair-ipa r">/r/</div>
+      <div class="pair-name">Rhotic</div>
+      <div class="pair-desc">Lưỡi cong, không chạm. Môi hơi tròn.</div>
+      <div class="pair-eg r">rebar, rock, pressure</div>
+    </div>
+  </div>
+</div>
+<div class="main">
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <div class="section-title">Từ Vựng (20 từ)</div>
+    <div class="section-sub">Nhấn ▶ để nghe</div>
+  </div>
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:var(--accent);"></div>/l/ Lateral</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--accent2);"></div>/r/ Rhotic</div>
+  </div>
+  <div class="words-grid" id="words-grid"></div>
+  <div class="section-header" style="margin-top:48px;">
+    <div class="section-num">2</div>
+    <div class="section-title">Bài Tập Dịch (40 câu)</div>
+    <div class="section-sub">Việt → Anh</div>
+  </div>
+  <div class="progress-bar-wrap">
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="progress-label"><span id="progress-label">0 / 40</span> · <span id="score-label">0 / 0 đúng</span></div>
+  </div>
+  <div class="exercise-list" id="exercise-list"></div>
+  <div class="score-info">Tiếp tục luyện tập để hoàn thành bài! 💪</div>
+</div>
+<script>
+const words = [
+  {en:"level",      ipa:"/ˈlevl/",       vi:"mức, ngang bằng",    type:"l"},
+  {en:"load",       ipa:"/ləʊd/",        vi:"tải, tải trọng",     type:"l"},
+  {en:"pile",       ipa:"/paɪl/",        vi:"cọc",                type:"l"},
+  {en:"lateral",    ipa:"/ˈlætərəl/",    vi:"bên cạnh, ngang",    type:"l"},
+  {en:"limit",      ipa:"/ˈlɪmɪt/",      vi:"giới hạn",           type:"l"},
+  {en:"slope",      ipa:"/sləʊp/",       vi:"dốc, độ dốc",        type:"l"},
+  {en:"alluvial",   ipa:"/əˈluːviəl/",   vi:"bồi tích, phù sa",   type:"l"},
+  {en:"lean",       ipa:"/liːn/",        vi:"nghiêng, tựa",       type:"l"},
+  {en:"locate",     ipa:"/ləʊˈkeɪt/",    vi:"xác định vị trí",    type:"l"},
+  {en:"flexible",   ipa:"/ˈfleksɪbl/",   vi:"linh hoạt, dẻo",     type:"l"},
+  {en:"rebar",      ipa:"/ˈriːbɑː/",     vi:"thanh cốt thép",     type:"r"},
+  {en:"rock",       ipa:"/rɒk/",         vi:"đá, tảng đá",        type:"r"},
+  {en:"raft",       ipa:"/rɑːft/",       vi:"móng bè, bè",        type:"r"},
+  {en:"retain",     ipa:"/rɪˈteɪn/",     vi:"giữ, tường chắn",    type:"r"},
+  {en:"reinforce",  ipa:"/ˌriːɪnˈfɔːs/", vi:"gia cố, cốt thép",   type:"r"},
+  {en:"resist",     ipa:"/rɪˈzɪst/",     vi:"chống lại, kháng",   type:"r"},
+  {en:"rigid",      ipa:"/ˈrɪdʒɪd/",     vi:"cứng, không biến dạng",type:"r"},
+  {en:"pressure",   ipa:"/ˈpreʃə/",      vi:"áp lực",             type:"r"},
+  {en:"gravel",     ipa:"/ˈɡrævl/",      vi:"sỏi, cuội",          type:"r"},
+  {en:"fracture",   ipa:"/ˈfræktʃə/",    vi:"nứt vỡ, gãy",        type:"r"},
+];
+const exercises = [
+  {vi:"Điều chỉnh mực nước để đảm bảo không bị ngập.",               en:"Adjust the water level to ensure there is no flooding.",          note:""},
+  {vi:"Tải trọng sàn truyền xuống dầm rồi xuống cột.",              en:"Floor loads transfer to beams then to columns.",                  note:""},
+  {vi:"Đóng cọc đến lớp đất cứng để đảm bảo sức chịu tải.",         en:"Drive piles to the hard soil layer to ensure bearing capacity.",  note:""},
+  {vi:"Lực ngang gió tác dụng lên mặt đứng của công trình.",         en:"Lateral wind forces act on the vertical face of the structure.",  note:""},
+  {vi:"Giới hạn độ lún không vượt quá 25mm cho nhà dân dụng.",      en:"The settlement limit must not exceed 25mm for residential buildings.",note:""},
+  {vi:"Độ dốc ta luy không quá 1:1 trong đất cát rời.",              en:"The slope of a cut must not exceed 1:1 in loose sandy soil.",     note:""},
+  {vi:"Đất phù sa có sức chịu tải thấp cần móng sâu hơn.",          en:"Alluvial soil has low bearing capacity and needs deeper foundations.",note:""},
+  {vi:"Tường đất nghiêng dưới áp lực chủ động nếu không được chống.", en:"Retaining soil leans under active pressure if not propped.",       note:""},
+  {vi:"Xác định vị trí công trình ngầm trước khi thi công.",          en:"Locate underground utilities before starting construction.",       note:""},
+  {vi:"Kết cấu linh hoạt cho phép biến dạng nhỏ không gây hỏng.",    en:"Flexible structures allow small deformations without damage.",    note:""},
+  {vi:"Cốt thép được đặt theo đúng lớp bảo vệ thiết kế.",           en:"Rebar is placed with the correct design cover.",                  note:""},
+  {vi:"Đá tảng cứng là nền tốt nhất cho móng cọc khoan nhồi.",       en:"Hard rock is the best foundation for bored piles.",              note:""},
+  {vi:"Móng bè là lựa chọn tốt cho đất yếu toàn bộ mặt bằng.",      en:"A raft foundation is a good option for weak soil over the full area.",note:""},
+  {vi:"Tường chắn đất giữ mái ta luy khỏi sụt lở.",                 en:"The retaining wall keeps the cut slope from sliding.",            note:""},
+  {vi:"Gia cố thêm cốt thép ở vùng mô men dương lớn nhất.",         en:"Reinforce with extra rebar at the maximum positive moment zone.",  note:""},
+  {vi:"Nền đất chống lại tải trọng nén từ móng.",                    en:"The soil resists compressive loads from the foundation.",         note:""},
+  {vi:"Liên kết cứng truyền cả lực và mô men giữa các cấu kiện.",    en:"A rigid connection transfers both forces and moments between members.",note:""},
+  {vi:"Áp lực nước lỗ rỗng trong đất sét tăng khi chất tải nhanh.", en:"Pore water pressure in clay increases when load is applied rapidly.",note:""},
+  {vi:"Sỏi dăm làm vật liệu lọc xung quanh ống tiêu nước.",          en:"Gravel is used as filter material around drainage pipes.",         note:""},
+  {vi:"Nứt vỡ trong bê tông là dấu hiệu cần kiểm tra ngay.",        en:"Fractures in concrete are a sign that requires immediate inspection.",note:""},
+  {vi:"Mực nước ngầm cao làm tăng áp lực ngang lên tường chắn.",    en:"A high groundwater level increases lateral pressure on retaining walls.",note:""},
+  {vi:"Tải trọng khai thác của sàn văn phòng là 2.5 kN/m².",        en:"The live load of an office floor is 2.5 kN/m².",                 note:""},
+  {vi:"Cọc khoan nhồi đường kính 600mm phổ biến tại Hà Nội.",        en:"600mm bored piles are common in Hanoi.",                         note:""},
+  {vi:"Lực ngang động đất được tính bằng phổ phản ứng.",              en:"Lateral seismic forces are calculated using a response spectrum.", note:""},
+  {vi:"Giới hạn biến dạng đàn hồi để kết cấu không mất ổn định.",   en:"Elastic deformation limits prevent the structure from losing stability.",note:""},
+  {vi:"Độ dốc của mái dốc tự nhiên phụ thuộc loại đất.",             en:"The natural slope of a hillside depends on the soil type.",        note:""},
+  {vi:"Đất bồi tích ven sông thường có sức chịu tải kém.",            en:"Alluvial soil along rivers often has poor bearing capacity.",      note:""},
+  {vi:"Sàn nghiêng nhẹ ra ngoài để thoát nước mưa dễ hơn.",         en:"Floors lean slightly outward to drain rainwater more easily.",    note:""},
+  {vi:"Xác định chiều sâu đặt móng dựa trên địa tầng đất.",          en:"Locate the foundation depth based on the soil stratigraphy.",     note:""},
+  {vi:"Kết cấu linh hoạt chịu động đất tốt hơn kết cấu cứng.",       en:"Flexible structures perform better in earthquakes than rigid ones.", note:""},
+  {vi:"Bố trí cốt thép phải đúng số lượng, khoảng cách, đường kính.", en:"Rebar layout must have correct quantity, spacing, and diameter.", note:""},
+  {vi:"Đá vôi có thể bị hoà tan bởi nước ngầm gây sụt đất.",        en:"Limestone can be dissolved by groundwater causing ground collapse.", note:""},
+  {vi:"Móng bè phân bố đều tải trọng giúp giảm lún lệch.",          en:"A raft foundation distributes loads evenly to reduce differential settlement.",note:""},
+  {vi:"Tường chắn bê tông cốt thép chịu áp lực đất chủ động.",       en:"A reinforced concrete retaining wall resists active earth pressure.", note:""},
+  {vi:"Gia cố nền đất yếu bằng cọc xi măng đất hoặc cọc cát.",       en:"Reinforce weak ground with soil-cement piles or sand piles.",     note:""},
+  {vi:"Đất cứng chống lún tốt hơn đất mềm ở cùng cấp tải.",         en:"Hard soil resists settlement better than soft soil under the same load.",note:""},
+  {vi:"Khung cứng chịu tải ngang từ gió và động đất.",               en:"A rigid frame carries lateral loads from wind and earthquakes.",   note:""},
+  {vi:"Áp lực bị động đất lớn gấp 3 lần áp lực chủ động ở cùng độ sâu.",en:"Passive earth pressure is 3 times larger than active at the same depth.",note:""},
+  {vi:"Sỏi sạch là vật liệu thoát nước tốt sau tường chắn.",         en:"Clean gravel is good drainage material behind retaining walls.",  note:""},
+  {vi:"Vết nứt gãy trong cọc cần được phát hiện bằng thử tải động.", en:"Pile fractures must be detected by dynamic load testing.",         note:""},
+];
+const grid=document.getElementById('words-grid');
+words.forEach(w=>{
+  const cl=w.type==='l'?'l-ipa':'r-ipa';
+  const c=document.createElement('div');
+  c.className=`word-card ${w.type}-word`;
+  c.innerHTML=`<div class="play-btn">▶</div><div class="word-info"><div class="word-en">${w.en}<span class="word-ipa-small ${cl}"> ${w.ipa}</span><span class="word-highlight"> [${w.type}]</span></div><div class="word-vi">${w.vi}</div></div>`;
+  c.onclick=()=>speakText(w.en);grid.appendChild(c);
+});
+let correctCount=0;
+const list=document.getElementById('exercise-list');
+exercises.forEach((ex,i)=>{
+  const div=document.createElement('div');div.className='ex-card';
+  div.innerHTML=`<div class="ex-header"><div class="ex-num">${String(i+1).padStart(2,'0')}</div><div class="ex-vi">${ex.vi}</div></div>
+    <div class="ex-input-row">
+      <input class="ex-input" id="input-${i}" type="text" placeholder="Nhập bản dịch tiếng Anh..." onkeydown="if(event.key==='Enter')checkAnswer(${i})">
+      <button class="check-btn" id="btn-${i}" onclick="checkAnswer(${i})">Kiểm tra</button>
+      <button class="speak-btn" id="speak-${i}" onclick="speakText('${ex.en.replace(/'/g,"\\'")}')">🔊 Nghe</button>
+    </div>
+    <div class="ex-answer" id="answer-${i}"><div class="answer-en">✓ ${ex.en}</div>${ex.note?`<div class="answer-hint">${ex.note}</div>`:''}</div>`;
+  list.appendChild(div);
+});
+function normalize(s){return s.toLowerCase().replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();}
+function checkAnswer(i){
+  const ex=exercises[i],input=document.getElementById(`input-${i}`),card=input.closest('.ex-card');
+  const ans=document.getElementById(`answer-${i}`),btn=document.getElementById(`btn-${i}`),sp=document.getElementById(`speak-${i}`);
+  ans.classList.add('visible');sp.classList.add('visible');btn.disabled=true;input.disabled=true;
+  if(normalize(input.value)===normalize(ex.en)){card.classList.add('correct');input.classList.add('correct');correctCount++;}
+  else{card.classList.add('wrong');input.classList.add('wrong');}
+  updateProgress();
+}
+function updateProgress(){
+  const done=document.querySelectorAll('.ex-card.correct,.ex-card.wrong').length,total=exercises.length;
+  document.getElementById('progress-fill').style.width=Math.round(done/total*100)+'%';
+  document.getElementById('progress-label').textContent=`${done} / ${total}`;
+  document.getElementById('score-label').textContent=`${correctCount} / ${done} đúng`;
+}
+function speakText(t){if(!window.speechSynthesis)return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=0.88;window.speechSynthesis.speak(u);}
+</script>
+</body>
+</html>
