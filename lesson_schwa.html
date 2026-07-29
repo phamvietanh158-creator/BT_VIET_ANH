@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nguyên âm /ə/ Schwa | Luyện Tiếng Anh</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap');
+  :root {
+    --bg:#f5f7ff;--surface:#fff;--border:#c8d0f0;
+    --accent:#475569;--accent-light:#f1f5f9;--accent-mid:#cbd5e1;
+    --accent-warm:#b45309;
+    --green:#059669;--red:#dc2626;--yellow:#d97706;
+    --text:#1a1e3c;--muted:#5a6080;
+    --card-correct:rgba(5,150,105,.08);--card-wrong:rgba(220,38,38,.07);
+    --border-correct:rgba(5,150,105,.5);--border-wrong:rgba(220,38,38,.4);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;padding-bottom:80px;}
+  .top-nav{background:#fff;border-bottom:1px solid var(--border);padding:14px 32px;display:flex;align-items:center;gap:16px;}
+  .back-btn{color:var(--muted);text-decoration:none;font-size:13px;display:flex;align-items:center;gap:6px;transition:color .15s;}
+  .back-btn:hover{color:var(--accent);}
+  .top-nav-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;}
+  .star-badge{margin-left:auto;background:linear-gradient(90deg,#b45309,#d97706);color:#fff;font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;letter-spacing:1px;}
+
+  .lesson-hero{background:linear-gradient(135deg,#f8fafc 0%,#fef3c7 100%);border-bottom:1px solid #e2e8f0;padding:40px 32px 36px;max-width:820px;margin:0 auto;}
+  .ipa-row{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap;}
+  .ipa-display{font-family:'JetBrains Mono',monospace;font-size:96px;font-weight:700;line-height:1;color:var(--accent);}
+  .ipa-label{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:var(--accent-warm);padding-bottom:14px;}
+  .vowel-tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted);margin-top:8px;}
+  .lesson-meta{margin-top:14px;display:flex;gap:12px;flex-wrap:wrap;}
+  .meta-tag{background:#f1f5f9;border:1px solid #cbd5e1;border-radius:20px;padding:4px 14px;font-size:12px;color:var(--muted);}
+  .meta-tag.star{background:#fef3c7;border-color:#fbbf24;color:#92400e;}
+  .lesson-tip{margin-top:16px;font-size:13px;color:var(--muted);line-height:1.8;max-width:640px;}
+  .lesson-tip b{color:var(--text);}
+
+  .schwa-info{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media(max-width:560px){.schwa-info{grid-template-columns:1fr;}}
+  .schwa-card{border-radius:12px;padding:16px 18px;}
+  .schwa-card.how{background:rgba(71,85,105,.05);border:1px solid rgba(71,85,105,.2);}
+  .schwa-card.where{background:rgba(180,83,9,.05);border:1px solid rgba(180,83,9,.2);}
+  .schwa-card-title{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;}
+  .schwa-card-title.how{color:var(--accent);}
+  .schwa-card-title.where{color:var(--accent-warm);}
+  .schwa-list{display:flex;flex-direction:column;gap:7px;}
+  .schwa-item{display:flex;gap:8px;font-size:12px;color:var(--muted);line-height:1.4;}
+  .schwa-dot{color:var(--accent-warm);font-weight:700;flex-shrink:0;}
+  .schwa-eg{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent);margin-top:6px;padding:5px 10px;background:rgba(71,85,105,.06);border-radius:6px;}
+
+  .main{max-width:820px;margin:0 auto;padding:40px 24px;}
+  .section-header{display:flex;align-items:center;gap:10px;margin-bottom:20px;margin-top:44px;}
+  .section-header:first-child{margin-top:0;}
+  .section-num{font-family:'JetBrains Mono',monospace;font-size:11px;background:var(--accent);color:#fff;font-weight:600;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+  .section-title{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;}
+  .section-sub{font-size:12px;color:var(--muted);margin-left:auto;}
+
+  .schwa-spelling-box{background:rgba(180,83,9,.04);border:1px solid rgba(180,83,9,.15);border-radius:10px;padding:16px 20px;margin-bottom:20px;}
+  .schwa-spelling-title{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent-warm);margin-bottom:12px;}
+  .spelling-grid{display:flex;gap:10px;flex-wrap:wrap;}
+  .spelling-item{background:#fff;border:1px solid rgba(180,83,9,.2);border-radius:8px;padding:8px 14px;text-align:center;}
+  .spelling-letter{font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:var(--accent-warm);}
+  .spelling-eg{font-size:11px;color:var(--muted);margin-top:4px;font-style:italic;}
+
+  .words-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+  @media(max-width:600px){.words-grid{grid-template-columns:1fr;}}
+  .word-card{background:#fff;border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:10px;padding:14px 16px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all .15s;}
+  .word-card:hover{border-color:var(--accent);background:var(--accent-light);}
+  .word-card.stressed{border-left-color:var(--accent-warm);}
+  .word-card.stressed:hover{border-color:var(--accent-warm);background:#fef3c7;}
+  .play-btn{width:30px;height:30px;border-radius:50%;background:rgba(71,85,105,.1);border:1px solid rgba(71,85,105,.3);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;transition:all .15s;}
+  .word-card:hover .play-btn{background:var(--accent);color:#fff;}
+  .word-info{flex:1;min-width:0;}
+  .word-en{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:600;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;}
+  .word-ipa-small{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:400;color:var(--accent);}
+  .schwa-mark{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent-warm);background:rgba(180,83,9,.1);padding:0 4px;border-radius:3px;}
+  .word-vi{font-size:12px;color:var(--muted);margin-top:2px;}
+
+  .progress-bar-wrap{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px 20px;margin-bottom:32px;display:flex;align-items:center;gap:16px;}
+  .progress-track{flex:1;height:6px;background:#eef1fb;border-radius:10px;overflow:hidden;}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-warm));border-radius:10px;transition:width .4s ease;width:0%;}
+  .progress-label{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted);white-space:nowrap;}
+  .exercise-list{display:flex;flex-direction:column;gap:14px;}
+  .ex-card{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:all .2s;}
+  .ex-card.correct{background:var(--card-correct);border-color:var(--border-correct);}
+  .ex-card.wrong{background:var(--card-wrong);border-color:var(--border-wrong);}
+  .ex-header{padding:14px 18px 12px;display:flex;align-items:flex-start;gap:12px;}
+  .ex-num{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);font-weight:600;padding-top:2px;min-width:24px;}
+  .ex-vi{font-size:14px;flex:1;line-height:1.5;}
+  .ex-input-row{padding:0 18px 14px 54px;display:flex;gap:10px;align-items:center;}
+  .ex-input{flex:1;background:#f0f3ff;border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-size:13.5px;font-family:'Inter',sans-serif;outline:none;transition:border-color .15s;color:var(--text);}
+  .ex-input:focus{border-color:var(--accent);}
+  .ex-input.correct{border-color:var(--green);background:rgba(5,150,105,.06);}
+  .ex-input.wrong{border-color:var(--red);}
+  .check-btn{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:9px 18px;font-size:13px;font-weight:600;cursor:pointer;transition:opacity .15s;white-space:nowrap;}
+  .check-btn:hover{opacity:.85;} .check-btn:disabled{opacity:.5;cursor:default;}
+  .speak-btn{display:none;background:rgba(71,85,105,.12);color:var(--accent);border:1px solid rgba(71,85,105,.3);border-radius:8px;padding:9px 14px;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;}
+  .speak-btn.visible{display:block;}
+  .ex-answer{max-height:0;overflow:hidden;transition:max-height .3s;background:rgba(5,150,105,.02);border-top:1px solid transparent;}
+  .ex-answer.visible{max-height:200px;border-top-color:var(--border-correct);padding:14px 18px;}
+  .answer-en{color:var(--green);font-size:13.5px;font-weight:600;}
+  .answer-hint{font-size:11px;color:var(--muted);margin-top:8px;padding-top:8px;border-top:1px solid rgba(5,150,105,.2);line-height:1.6;}
+  .score-info{text-align:center;padding:12px 0;font-size:13px;color:var(--muted);}
+</style>
+</head>
+<body>
+
+<div class="top-nav">
+  <a href="index.html" class="back-btn">← Quay lại</a>
+  <div class="top-nav-title">Nguyên âm /ə/ Schwa</div>
+  <div class="star-badge">★ Âm phổ biến nhất</div>
+</div>
+
+<div class="lesson-hero">
+  <div class="ipa-row">
+    <div class="ipa-display">/ə/</div>
+    <div class="ipa-label">Schwa</div>
+  </div>
+  <div class="vowel-tag">Nguyên âm trung hoà — Mid central unrounded vowel</div>
+  <div class="lesson-meta">
+    <div class="meta-tag star">★ Âm phổ biến nhất tiếng Anh</div>
+    <div class="meta-tag">Luôn ở âm tiết không nhấn</div>
+    <div class="meta-tag">Nhiều chữ cái đọc thành /ə/</div>
+    <div class="meta-tag">Lưỡi & môi thả lỏng hoàn toàn</div>
+  </div>
+  <div class="lesson-tip">
+    <b>Cách phát âm:</b> Miệng hé nhẹ, lưỡi ở giữa không căng, môi không tròn không dẹt — âm "uh" rất ngắn và nhẹ. Đây là âm <b>không nhấn</b> xuất hiện nhiều nhất trong tiếng Anh.<br>
+    <b>Mẹo nhớ:</b> Khi một âm tiết không được nhấn, nó thường đọc thành /ə/ — <i>a</i>bout, sett<i>le</i>ment, concr<i>e</i>te.
+  </div>
+  <div class="schwa-info">
+    <div class="schwa-card how">
+      <div class="schwa-card-title how">Cách phát âm</div>
+      <div class="schwa-list">
+        <div class="schwa-item"><span class="schwa-dot">→</span>Miệng hé nhẹ, hàm thả lỏng</div>
+        <div class="schwa-item"><span class="schwa-dot">→</span>Lưỡi ở trung tâm miệng, không chạm đâu</div>
+        <div class="schwa-item"><span class="schwa-dot">→</span>Môi không tròn, không dẹt</div>
+        <div class="schwa-item"><span class="schwa-dot">→</span>Âm rất ngắn, không nhấn, mờ nhẹ</div>
+      </div>
+      <div class="schwa-eg">a·bout /ə·ˈbaʊt/ — "uh-BOUT"</div>
+    </div>
+    <div class="schwa-card where">
+      <div class="schwa-card-title where">Xuất hiện ở đâu</div>
+      <div class="schwa-list">
+        <div class="schwa-item"><span class="schwa-dot">→</span>Âm tiết không nhấn bất kỳ</div>
+        <div class="schwa-item"><span class="schwa-dot">→</span>Mạo từ: <b>the</b> /ðə/, <b>a</b> /ə/</div>
+        <div class="schwa-item"><span class="schwa-dot">→</span>Giới từ: <b>of</b> /əv/, <b>to</b> /tə/</div>
+        <div class="schwa-item"><span class="schwa-dot">→</span>Cuối từ: -er, -or, -ar, -ure</div>
+      </div>
+      <div class="schwa-eg">the pile /ðə ˈpaɪl/ → "ðə" mờ nhẹ</div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <div class="section-title">Từ Vựng (20 từ)</div>
+    <div class="section-sub">Chú ý vị trí /ə/ trong IPA</div>
+  </div>
+
+  <div class="schwa-spelling-box">
+    <div class="schwa-spelling-title">Các cách viết khác nhau của /ə/</div>
+    <div class="spelling-grid">
+      <div class="spelling-item"><div class="spelling-letter">a</div><div class="spelling-eg">about, again</div></div>
+      <div class="spelling-item"><div class="spelling-letter">e</div><div class="spelling-eg">level, open</div></div>
+      <div class="spelling-item"><div class="spelling-letter">i</div><div class="spelling-eg">possible, civil</div></div>
+      <div class="spelling-item"><div class="spelling-letter">o</div><div class="spelling-eg">support, second</div></div>
+      <div class="spelling-item"><div class="spelling-letter">u</div><div class="spelling-eg">supply, survey</div></div>
+      <div class="spelling-item"><div class="spelling-letter">er</div><div class="spelling-eg">water, layer</div></div>
+      <div class="spelling-item"><div class="spelling-letter">or</div><div class="spelling-eg">doctor, motor</div></div>
+      <div class="spelling-item"><div class="spelling-letter">ure</div><div class="spelling-eg">pressure, measure</div></div>
+    </div>
+  </div>
+
+  <div class="words-grid" id="words-grid"></div>
+
+  <div class="section-header" style="margin-top:48px;">
+    <div class="section-num">2</div>
+    <div class="section-title">Bài Tập Dịch (40 câu)</div>
+    <div class="section-sub">Việt → Anh</div>
+  </div>
+  <div class="progress-bar-wrap">
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="progress-label"><span id="progress-label">0 / 40</span> · <span id="score-label">0 / 0 đúng</span></div>
+  </div>
+  <div class="exercise-list" id="exercise-list"></div>
+  <div class="score-info">Tiếp tục luyện tập để hoàn thành bài! 💪</div>
+</div>
+
+<script>
+const words = [
+  // Đời thường — schwa rõ
+  {en:"about",      ipa:"/əˈbaʊt/",      vi:"về, khoảng",              schwa:"ə·BOUT"},
+  {en:"again",      ipa:"/əˈɡen/",        vi:"lại, một lần nữa",       schwa:"ə·GEN"},
+  {en:"level",      ipa:"/ˈlevəl/",       vi:"mức, cao độ, ngang bằng",schwa:"LEV·əl"},
+  {en:"water",      ipa:"/ˈwɔːtə/",       vi:"nước",                   schwa:"WAW·tə"},
+  {en:"open",       ipa:"/ˈəʊpən/",       vi:"mở, rộng",               schwa:"OH·pən"},
+  {en:"support",    ipa:"/səˈpɔːt/",      vi:"hỗ trợ, gối tựa",        schwa:"sə·PORT"},
+  {en:"problem",    ipa:"/ˈprɒbləm/",     vi:"vấn đề, bài toán",       schwa:"PROB·ləm"},
+  {en:"possible",   ipa:"/ˈpɒsɪbl/",      vi:"có thể, khả thi",        schwa:"POS·ə·bl"},
+  {en:"together",   ipa:"/təˈɡeðə/",      vi:"cùng nhau",              schwa:"tə·GETH·ə"},
+  {en:"another",    ipa:"/əˈnʌðə/",       vi:"cái khác, thêm một",     schwa:"ə·NOTH·ə"},
+  // Kỹ thuật — schwa nhiều
+  {en:"settlement", ipa:"/ˈsetlmənt/",    vi:"độ lún, giải quyết",      schwa:"SET·əl·mənt"},
+  {en:"concrete",   ipa:"/ˈkɒŋkriːt/",    vi:"bê tông",                schwa:"KON·kriːt"},
+  {en:"pressure",   ipa:"/ˈpreʃə/",       vi:"áp lực",                 schwa:"PRESH·ə"},
+  {en:"structure",  ipa:"/ˈstrʌktʃə/",    vi:"kết cấu",                schwa:"STRUC·tʃə"},
+  {en:"survey",     ipa:"/ˈsɜːveɪ/",      vi:"khảo sát",               schwa:"SUR·vey"},
+  {en:"layer",      ipa:"/ˈleɪə/",        vi:"lớp, lớp đất",           schwa:"LAY·ə"},
+  {en:"factor",     ipa:"/ˈfæktə/",       vi:"hệ số, nhân tố",         schwa:"FAC·tə"},
+  {en:"anchor",     ipa:"/ˈæŋkə/",        vi:"neo, cọc neo",           schwa:"AN·kə"},
+  {en:"failure",    ipa:"/ˈfeɪljə/",      vi:"sự cố, phá hoại",        schwa:"FAIL·jə"},
+  {en:"diameter",   ipa:"/daɪˈæmɪtə/",    vi:"đường kính",             schwa:"dy·AM·ə·tə"},
+];
+
+const exercises = [
+  {vi:"Khoảng 30% lún xảy ra trong năm đầu tiên sau thi công.",       en:"About 30% of settlement occurs in the first year after construction.", note:""},
+  {vi:"Điều chỉnh lại cao độ sau khi đo một lần nữa.",               en:"Adjust the level again after measuring one more time.",           note:""},
+  {vi:"Mực nước phải được kiểm soát ở cao độ thiết kế.",              en:"The water level must be controlled at the design elevation.",     note:""},
+  {vi:"Gối tựa cầu phải cho phép xoay tự do và chuyển vị.",          en:"The bridge support must allow free rotation and displacement.",   note:""},
+  {vi:"Độ lún của móng cọc phụ thuộc đặc tính đất và tải trọng.",    en:"Settlement of a pile foundation depends on soil properties and load.", note:""},
+  {vi:"Áp lực đất tác dụng lên tường chắn tăng theo độ sâu.",        en:"Earth pressure on the retaining wall increases with depth.",      note:""},
+  {vi:"Kết cấu phải chịu được tất cả tổ hợp tải trọng bất lợi.",    en:"The structure must withstand all unfavourable load combinations.", note:""},
+  {vi:"Khảo sát địa hình và địa chất là bước đầu tiên.",              en:"Topographic and geological survey is the first step.",            note:""},
+  {vi:"Mỗi lớp đất có đặc tính cơ lý khác nhau.",                   en:"Each soil layer has different geomechanical properties.",         note:""},
+  {vi:"Hệ số an toàn tối thiểu là 1.5 cho ổn định mái dốc.",         en:"The minimum safety factor is 1.5 for slope stability.",          note:""},
+  {vi:"Neo đất truyền lực vào lớp đất cứng phía sau.",               en:"The ground anchor transfers force to the hard soil layer behind.", note:""},
+  {vi:"Sự cố móng gây thiệt hại lớn và khó khắc phục.",              en:"A foundation failure causes major damage and is difficult to repair.", note:""},
+  {vi:"Đường kính cọc khoan nhồi phổ biến là 600mm đến 1200mm.",      en:"Common bored pile diameters range from 600mm to 1200mm.",        note:""},
+  {vi:"Bê tông cần được bảo dưỡng ít nhất 7 ngày sau khi đổ.",       en:"Concrete needs to be cured for at least 7 days after pouring.",  note:""},
+  {vi:"Có thể dùng phương pháp số để giải bài toán nền móng phức tạp.",en:"Possible to use numerical methods to solve complex foundation problems.", note:""},
+  {vi:"Cùng nhau kiểm tra toàn bộ kết quả thí nghiệm đất.",          en:"Together check all the soil test results.",                       note:""},
+  {vi:"Cần thêm một lớp chống thấm nữa ở phần đáy móng.",            en:"Need another waterproof layer at the base of the foundation.",    note:""},
+  {vi:"Vấn đề lún lệch giữa các móng là thách thức lớn trong thiết kế.",en:"The problem of differential settlement between foundations is a major design challenge.", note:""},
+  {vi:"Khả thi hay không phụ thuộc vào điều kiện địa chất tại chỗ.", en:"Whether it is possible depends on the local geological conditions.", note:""},
+  {vi:"Nước mưa và nước ngầm cùng nhau ảnh hưởng đến áp lực tường.", en:"Rainwater and groundwater together affect wall pressure.",        note:""},
+  {vi:"Về độ lún — nước trong đất sét cần thời gian thoát ra.",       en:"About settlement — water in clay needs time to drain out.",      note:"🔗 Schwa: 'about' /ə/ mờ nhẹ ở đầu — không nhấn"},
+  {vi:"Điều chỉnh neo lại một lần nữa sau khi đo biến dạng.",        en:"Adjust the anchor again after measuring deformation.",           note:"🔗 'again' /ə/ mờ ở đầu, nhấn vào '-gain'"},
+  {vi:"Mực cao độ của đáy hố đào tính theo mốc chuẩn.",              en:"The level of the excavation base is measured from the benchmark.", note:"🔗 'level' /ˈlevəl/ — /ə/ ở âm tiết cuối không nhấn"},
+  {vi:"Nước ngầm cần được bơm ra khỏi hố đào liên tục.",             en:"Groundwater needs to be pumped out of the excavation continuously.", note:"🔗 'water' /ˈwɔːtə/ — /ə/ ở cuối rất nhẹ"},
+  {vi:"Gối tựa đàn hồi hấp thụ rung động từ giao thông.",            en:"Elastic supports absorb vibration from traffic.",                 note:""},
+  {vi:"Hệ số nén của đất sét xác định tốc độ cố kết.",               en:"The compression factor of clay determines the consolidation rate.", note:""},
+  {vi:"Độ lún tức thời và lún cố kết cần được tính riêng.",           en:"Immediate settlement and consolidation settlement must be calculated separately.", note:""},
+  {vi:"Áp lực bị động lớn hơn áp lực chủ động ở cùng độ sâu.",      en:"Passive pressure is larger than active pressure at the same depth.", note:""},
+  {vi:"Kết cấu khung bê tông cốt thép chịu được tải trọng ngang.",   en:"A reinforced concrete frame structure can resist lateral loads.",  note:""},
+  {vi:"Lớp phủ bảo vệ cốt thép tối thiểu 25mm trong điều kiện thường.",en:"Minimum concrete cover for rebar is 25mm in normal conditions.", note:""},
+  {vi:"Hệ số tải trọng dùng để nhân tải trọng đặc trưng.",           en:"The load factor is used to multiply the characteristic load.",    note:""},
+  {vi:"Neo thụ động không cần căng trước như neo chủ động.",           en:"Passive anchors do not need pre-tensioning like active anchors.", note:""},
+  {vi:"Sự cố do nứt vỡ cọc cần được phát hiện sớm bằng thử tải.",   en:"Pile failure due to fracture needs early detection by load testing.", note:""},
+  {vi:"Đường kính lỗ khoan quyết định năng suất và chi phí thi công.", en:"Drill hole diameter determines productivity and construction cost.", note:""},
+  {vi:"Bê tông mác C30 nghĩa là cường độ nén đặc trưng 30 MPa.",     en:"Concrete grade C30 means a characteristic compressive strength of 30 MPa.", note:""},
+  {vi:"Khảo sát địa vật lý giúp phát hiện hang hốc trong nền đá.",   en:"Geophysical survey helps detect cavities in rock foundations.",   note:""},
+  {vi:"Vấn đề thấm nước qua khe nối phải được xử lý ngay.",          en:"The problem of water seeping through joints must be fixed immediately.", note:""},
+  {vi:"Mỗi lớp đất bồi đắp phải được đầm chặt trước lớp tiếp theo.", en:"Each fill layer must be compacted before the next layer.",       note:""},
+  {vi:"Neo đất bằng cáp cường độ cao có thể chịu tải 500 kN.",       en:"A high-strength cable ground anchor can carry 500 kN.",          note:""},
+  {vi:"Sự cố mất ổn định mái dốc thường xảy ra sau mưa lớn.",        en:"Slope instability failure often occurs after heavy rainfall.",    note:""},
+];
+
+const grid=document.getElementById('words-grid');
+words.forEach(w=>{
+  const c=document.createElement('div');c.className='word-card';
+  c.innerHTML=`<div class="play-btn">▶</div><div class="word-info"><div class="word-en">${w.en}<span class="word-ipa-small"> ${w.ipa}</span><span class="schwa-mark"> ${w.schwa}</span></div><div class="word-vi">${w.vi}</div></div>`;
+  c.onclick=()=>speakText(w.en);grid.appendChild(c);
+});
+let correctCount=0;
+const list=document.getElementById('exercise-list');
+exercises.forEach((ex,i)=>{
+  const div=document.createElement('div');div.className='ex-card';
+  div.innerHTML=`<div class="ex-header"><div class="ex-num">${String(i+1).padStart(2,'0')}</div><div class="ex-vi">${ex.vi}</div></div>
+    <div class="ex-input-row">
+      <input class="ex-input" id="input-${i}" type="text" placeholder="Nhập bản dịch tiếng Anh..." onkeydown="if(event.key==='Enter')checkAnswer(${i})">
+      <button class="check-btn" id="btn-${i}" onclick="checkAnswer(${i})">Kiểm tra</button>
+      <button class="speak-btn" id="speak-${i}" onclick="speakText('${ex.en.replace(/'/g,"\\'")}')">🔊 Nghe</button>
+    </div>
+    <div class="ex-answer" id="answer-${i}"><div class="answer-en">✓ ${ex.en}</div>${ex.note?`<div class="answer-hint">${ex.note}</div>`:''}</div>`;
+  list.appendChild(div);
+});
+function normalize(s){return s.toLowerCase().replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();}
+function checkAnswer(i){
+  const ex=exercises[i],input=document.getElementById(`input-${i}`),card=input.closest('.ex-card');
+  const ans=document.getElementById(`answer-${i}`),btn=document.getElementById(`btn-${i}`),sp=document.getElementById(`speak-${i}`);
+  ans.classList.add('visible');sp.classList.add('visible');btn.disabled=true;input.disabled=true;
+  if(normalize(input.value)===normalize(ex.en)){card.classList.add('correct');input.classList.add('correct');correctCount++;}
+  else{card.classList.add('wrong');input.classList.add('wrong');}
+  updateProgress();
+}
+function updateProgress(){
+  const done=document.querySelectorAll('.ex-card.correct,.ex-card.wrong').length,total=exercises.length;
+  document.getElementById('progress-fill').style.width=Math.round(done/total*100)+'%';
+  document.getElementById('progress-label').textContent=`${done} / ${total}`;
+  document.getElementById('score-label').textContent=`${correctCount} / ${done} đúng`;
+}
+function speakText(t){if(!window.speechSynthesis)return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=0.88;window.speechSynthesis.speak(u);}
+</script>
+</body>
+</html>

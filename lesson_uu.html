@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nguyên âm /ʊ/ Short OO | Luyện Tiếng Anh</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap');
+  :root {
+    --bg:#f5f7ff;--surface:#fff;--border:#c8d0f0;
+    --accent:#7c3aed;--accent-light:#ede9fe;--accent-mid:#c4b5fd;
+    --green:#059669;--red:#dc2626;--yellow:#d97706;
+    --text:#1a1e3c;--muted:#5a6080;
+    --card-correct:rgba(5,150,105,.08);--card-wrong:rgba(220,38,38,.07);
+    --border-correct:rgba(5,150,105,.5);--border-wrong:rgba(220,38,38,.4);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;padding-bottom:80px;}
+  .top-nav{background:#fff;border-bottom:1px solid var(--border);padding:14px 32px;display:flex;align-items:center;gap:16px;}
+  .back-btn{color:var(--muted);text-decoration:none;font-size:13px;display:flex;align-items:center;gap:6px;transition:color .15s;}
+  .back-btn:hover{color:var(--accent);}
+  .top-nav-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;}
+
+  .lesson-hero{background:linear-gradient(135deg,#ede9fe 0%,#f3e8ff 100%);border-bottom:1px solid #c4b5fd;padding:40px 32px 36px;max-width:820px;margin:0 auto;}
+  .ipa-row{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap;}
+  .ipa-display{font-family:'JetBrains Mono',monospace;font-size:96px;font-weight:700;line-height:1;color:var(--accent);}
+  .ipa-label{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:var(--accent);padding-bottom:14px;}
+  .vowel-tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted);margin-top:8px;}
+  .lesson-meta{margin-top:14px;display:flex;gap:12px;flex-wrap:wrap;}
+  .meta-tag{background:#ede9fe;border:1px solid #c4b5fd;border-radius:20px;padding:4px 14px;font-size:12px;color:var(--muted);}
+  .lesson-tip{margin-top:16px;font-size:13px;color:var(--muted);line-height:1.8;max-width:640px;}
+  .lesson-tip b{color:var(--text);}
+
+  .contrast-box{margin-top:20px;display:flex;gap:14px;flex-wrap:wrap;}
+  .contrast-card{flex:1;min-width:200px;border-radius:12px;padding:16px 18px;}
+  .contrast-card.uu{background:rgba(124,58,237,.06);border:1px solid rgba(124,58,237,.2);}
+  .contrast-card.u-long{background:rgba(5,150,105,.06);border:1px solid rgba(5,150,105,.2);}
+  .contrast-title{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
+  .contrast-title.uu{color:var(--accent);}
+  .contrast-title.ul{color:var(--green);}
+  .contrast-ipa{font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:700;margin-bottom:4px;}
+  .contrast-ipa.uu{color:var(--accent);}
+  .contrast-ipa.ul{color:var(--green);}
+  .contrast-desc{font-size:12px;color:var(--muted);line-height:1.5;}
+  .contrast-eg{font-family:'JetBrains Mono',monospace;font-size:12px;margin-top:6px;padding:5px 10px;border-radius:6px;}
+  .contrast-eg.uu{background:rgba(124,58,237,.08);color:var(--accent);}
+  .contrast-eg.ul{background:rgba(5,150,105,.08);color:var(--green);}
+
+  .main{max-width:820px;margin:0 auto;padding:40px 24px;}
+  .section-header{display:flex;align-items:center;gap:10px;margin-bottom:20px;margin-top:44px;}
+  .section-header:first-child{margin-top:0;}
+  .section-num{font-family:'JetBrains Mono',monospace;font-size:11px;background:var(--accent);color:#fff;font-weight:600;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+  .section-title{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;}
+  .section-sub{font-size:12px;color:var(--muted);margin-left:auto;}
+
+  .words-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+  @media(max-width:600px){.words-grid{grid-template-columns:1fr;}}
+  .word-card{background:#fff;border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:10px;padding:14px 16px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all .15s;}
+  .word-card:hover{border-color:var(--accent);background:var(--accent-light);}
+  .play-btn{width:30px;height:30px;border-radius:50%;background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.3);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;transition:all .15s;}
+  .word-card:hover .play-btn{background:var(--accent);color:#fff;}
+  .word-info{flex:1;min-width:0;}
+  .word-en{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:600;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;}
+  .word-ipa-small{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:400;color:var(--accent);}
+  .word-highlight{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--yellow);background:rgba(217,119,6,.1);padding:0 4px;border-radius:3px;}
+  .word-vi{font-size:12px;color:var(--muted);margin-top:2px;}
+
+  .progress-bar-wrap{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px 20px;margin-bottom:32px;display:flex;align-items:center;gap:16px;}
+  .progress-track{flex:1;height:6px;background:#eef1fb;border-radius:10px;overflow:hidden;}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),#a78bfa);border-radius:10px;transition:width .4s ease;width:0%;}
+  .progress-label{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted);white-space:nowrap;}
+  .exercise-list{display:flex;flex-direction:column;gap:14px;}
+  .ex-card{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:all .2s;}
+  .ex-card.correct{background:var(--card-correct);border-color:var(--border-correct);}
+  .ex-card.wrong{background:var(--card-wrong);border-color:var(--border-wrong);}
+  .ex-header{padding:14px 18px 12px;display:flex;align-items:flex-start;gap:12px;}
+  .ex-num{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);font-weight:600;padding-top:2px;min-width:24px;}
+  .ex-vi{font-size:14px;flex:1;line-height:1.5;}
+  .ex-input-row{padding:0 18px 14px 54px;display:flex;gap:10px;align-items:center;}
+  .ex-input{flex:1;background:#f0f3ff;border:1px solid var(--border);border-radius:8px;padding:9px 14px;font-size:13.5px;font-family:'Inter',sans-serif;outline:none;transition:border-color .15s;color:var(--text);}
+  .ex-input:focus{border-color:var(--accent);}
+  .ex-input.correct{border-color:var(--green);background:rgba(5,150,105,.06);}
+  .ex-input.wrong{border-color:var(--red);}
+  .check-btn{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:9px 18px;font-size:13px;font-weight:600;cursor:pointer;transition:opacity .15s;white-space:nowrap;}
+  .check-btn:hover{opacity:.85;} .check-btn:disabled{opacity:.5;cursor:default;}
+  .speak-btn{display:none;background:rgba(124,58,237,.12);color:var(--accent);border:1px solid rgba(124,58,237,.3);border-radius:8px;padding:9px 14px;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;}
+  .speak-btn.visible{display:block;}
+  .ex-answer{max-height:0;overflow:hidden;transition:max-height .3s;background:rgba(5,150,105,.02);border-top:1px solid transparent;}
+  .ex-answer.visible{max-height:200px;border-top-color:var(--border-correct);padding:14px 18px;}
+  .answer-en{color:var(--green);font-size:13.5px;font-weight:600;}
+  .answer-hint{font-size:11px;color:var(--muted);margin-top:8px;padding-top:8px;border-top:1px solid rgba(5,150,105,.2);line-height:1.6;}
+  .score-info{text-align:center;padding:12px 0;font-size:13px;color:var(--muted);}
+</style>
+</head>
+<body>
+
+<div class="top-nav">
+  <a href="index.html" class="back-btn">← Quay lại</a>
+  <div class="top-nav-title">Nguyên âm /ʊ/ Short OO</div>
+</div>
+
+<div class="lesson-hero">
+  <div class="ipa-row">
+    <div class="ipa-display">/ʊ/</div>
+    <div class="ipa-label">Short OO</div>
+  </div>
+  <div class="vowel-tag">Nguyên âm ngắn — Near-close back rounded vowel</div>
+  <div class="lesson-meta">
+    <div class="meta-tag">Môi tròn nhẹ</div>
+    <div class="meta-tag">Lưỡi lùi cao</div>
+    <div class="meta-tag">Ngắn hơn /uː/</div>
+    <div class="meta-tag">Hay xuất hiện trước /k/ và /d/</div>
+  </div>
+  <div class="lesson-tip">
+    <b>Cách phát âm:</b> Môi tròn nhẹ — ít tròn hơn /uː/. Lưỡi lùi và cao nhưng không căng. Âm ngắn và nhẹ hơn /uː/ rõ rệt.<br>
+    <b>Mẹo nhớ:</b> Nghe như âm "u" trong tiếng Việt nhưng ngắn, môi tròn ít, không kéo dài — <b>book</b> ≠ <b>buke</b>.
+  </div>
+  <div class="contrast-box">
+    <div class="contrast-card uu">
+      <div class="contrast-title uu">/ʊ/ Short OO — bài này</div>
+      <div class="contrast-ipa uu">/ʊ/</div>
+      <div class="contrast-desc">Ngắn, môi tròn nhẹ, lưỡi không căng.</div>
+      <div class="contrast-eg uu">book, look, hook, pull</div>
+    </div>
+    <div class="contrast-card u-long">
+      <div class="contrast-title ul">/uː/ Long OO — Bài 09</div>
+      <div class="contrast-ipa ul">/uː/</div>
+      <div class="contrast-desc">Dài hơn, môi tròn nhiều, lưỡi căng hơn.</div>
+      <div class="contrast-eg ul">boot, fool, tool, pool</div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <div class="section-title">Từ Vựng (20 từ)</div>
+    <div class="section-sub">Nhấn ▶ để nghe phát âm</div>
+  </div>
+  <div class="words-grid" id="words-grid"></div>
+
+  <div class="section-header" style="margin-top:48px;">
+    <div class="section-num">2</div>
+    <div class="section-title">Bài Tập Dịch (40 câu)</div>
+    <div class="section-sub">Việt → Anh</div>
+  </div>
+  <div class="progress-bar-wrap">
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="progress-label"><span id="progress-label">0 / 40</span> · <span id="score-label">0 / 0 đúng</span></div>
+  </div>
+  <div class="exercise-list" id="exercise-list"></div>
+  <div class="score-info">Tiếp tục luyện tập để hoàn thành bài! 💪</div>
+</div>
+
+<script>
+const words = [
+  // Đời thường
+  {en:"book",       ipa:"/bʊk/",         vi:"quyển sách"},
+  {en:"look",       ipa:"/lʊk/",         vi:"nhìn, trông"},
+  {en:"hook",       ipa:"/hʊk/",         vi:"móc, cái móc"},
+  {en:"cook",       ipa:"/kʊk/",         vi:"nấu ăn, đầu bếp"},
+  {en:"wood",       ipa:"/wʊd/",         vi:"gỗ"},
+  {en:"good",       ipa:"/ɡʊd/",         vi:"tốt, tốt lành"},
+  {en:"foot",       ipa:"/fʊt/",         vi:"bàn chân, foot (30cm)"},
+  {en:"pull",       ipa:"/pʊl/",         vi:"kéo, lực kéo"},
+  {en:"full",       ipa:"/fʊl/",         vi:"đầy, đầy đủ"},
+  {en:"push",       ipa:"/pʊʃ/",         vi:"đẩy, lực đẩy"},
+  // Kỹ thuật / Địa kỹ thuật
+  {en:"shook",      ipa:"/ʃʊk/",         vi:"rung chuyển (quá khứ shake)"},
+  {en:"foothold",   ipa:"/ˈfʊthəʊld/",   vi:"điểm tựa, đặt chân"},
+  {en:"footprint",  ipa:"/ˈfʊtprɪnt/",   vi:"dấu chân, diện tích đặt móng"},
+  {en:"wooden",     ipa:"/ˈwʊdn/",       vi:"bằng gỗ, cọc gỗ"},
+  {en:"put",        ipa:"/pʊt/",         vi:"đặt, đặt vào vị trí"},
+  {en:"stood",      ipa:"/stʊd/",        vi:"đứng (quá khứ stand)"},
+  {en:"understood", ipa:"/ˌʌndəˈstʊd/",  vi:"hiểu (quá khứ understand)"},
+  {en:"bushel",     ipa:"/ˈbʊʃl/",       vi:"đơn vị đo khối lượng rời"},
+  {en:"soot",       ipa:"/sʊt/",         vi:"bồ hóng, cặn than"},
+  {en:"overlook",   ipa:"/ˌəʊvəˈlʊk/",   vi:"bỏ sót, nhìn qua"},
+};
+
+const exercises = [
+  {vi:"Tra cứu sổ tay kỹ thuật để kiểm tra hệ số an toàn.",         en:"Look up the technical handbook to check the safety factor.",     note:""},
+  {vi:"Móc cẩu phải được kiểm tra tải trước mỗi ca nâng.",           en:"The crane hook must be load-tested before each lifting shift.",   note:""},
+  {vi:"Cọc gỗ được dùng ở nền đất ven sông từ thời xưa.",            en:"Wooden piles were used in riverside foundations historically.",   note:""},
+  {vi:"Gỗ tốt không bị cong vênh khi thay đổi độ ẩm.",              en:"Good wood does not warp when humidity changes.",                 note:""},
+  {vi:"Một foot bằng 304.8mm — hay dùng trong đơn vị Anh.",          en:"One foot equals 304.8mm — commonly used in imperial units.",     note:""},
+  {vi:"Lực kéo trong cáp neo phải được đo và theo dõi liên tục.",    en:"Pull force in anchor cables must be measured and monitored continuously.",note:""},
+  {vi:"Bơm bê tông đầy khuôn trước khi rung đầm.",                  en:"Fill the mould fully with concrete before vibrating.",           note:""},
+  {vi:"Đẩy cọc đến độ sâu thiết kế bằng kích thủy lực.",            en:"Push the pile to design depth using a hydraulic jack.",          note:""},
+  {vi:"Động đất làm rung chuyển mạnh toàn bộ kết cấu.",             en:"The earthquake shook the entire structure violently.",           note:""},
+  {vi:"Điểm tựa cho cần cẩu phải đặt trên nền cứng.",               en:"The foothold for the crane must be placed on firm ground.",      note:""},
+  {vi:"Diện tích đặt móng quyết định áp lực đáy.",                  en:"The foundation footprint determines the base pressure.",         note:""},
+  {vi:"Ván khuôn gỗ phải được xử lý chống thấm trước khi dùng.",    en:"Wooden formwork must be treated for waterproofing before use.",  note:""},
+  {vi:"Đặt cốt thép đúng vị trí theo bản vẽ thiết kế.",             en:"Put the rebar in the correct position according to the design.",  note:""},
+  {vi:"Cột đứng thẳng khi thi công xong phần khung.",               en:"The column stood straight when the frame construction was complete.",note:""},
+  {vi:"Hiểu rõ đặc tính đất là yêu cầu bắt buộc của kỹ sư.",       en:"Understood soil characteristics are a mandatory requirement for engineers.",note:""},
+  {vi:"Bỏ sót chi tiết nhỏ trong thiết kế có thể gây sự cố lớn.",   en:"To overlook small design details can cause major failures.",      note:""},
+  {vi:"Bồ hóng bám trên bề mặt bê tông làm giảm độ bám dính sơn.",  en:"Soot on concrete surfaces reduces paint adhesion.",              note:""},
+  {vi:"Lực kéo và lực đẩy cùng tồn tại trong hệ thống neo đất.",    en:"Pull and push forces coexist in a ground anchor system.",        note:""},
+  {vi:"Nhìn bản vẽ kỹ trước khi bắt đầu thi công bất kỳ hạng mục.",en:"Look at the drawing carefully before starting any work item.",   note:""},
+  {vi:"Sách kỹ thuật nền móng là tài liệu tham khảo không thể thiếu.",en:"A foundation engineering book is an indispensable reference.",  note:""},
+  {vi:"Móc thép dùng để treo và vận chuyển cấu kiện đúc sẵn.",      en:"Steel hooks are used to hang and move precast elements.",        note:"🔗 'hook_it' → /hʊk_ɪt/ → nghe liền 'hookit'"},
+  {vi:"Kéo cọc lên khi thử tải để kiểm tra sức chịu nhổ.",          en:"Pull the pile up during load testing to check uplift capacity.", note:"🔗 'pull_it' → /pʊl_ɪt/ → nghe liền 'pullit'"},
+  {vi:"Đặt nêm gỗ để cân bằng cấu kiện trước khi cố định.",         en:"Put wooden wedges to level the element before fixing.",         note:"🔗 'put_it' → /pʊt_ɪt/ → nghe liền 'putit'"},
+  {vi:"Nhìn thẳng xuống để đánh giá độ thẳng đứng của cọc.",        en:"Look straight down to assess the verticality of the pile.",     note:"🔗 'look_up' → /lʊk_ʌp/ → nghe liền 'lookup'"},
+  {vi:"Gỗ cứng dùng được làm cọc gỗ chịu tải tốt hơn gỗ mềm.",     en:"Hardwood can be used for timber piles and performs better than softwood.",note:""},
+  {vi:"Đặt tải thử đầy đủ trên cọc để kiểm tra sức chịu tải thực.", en:"Put a full test load on the pile to check actual bearing capacity.",note:""},
+  {vi:"Lực đẩy của đất lên móng phải được xem xét khi thiết kế.",   en:"Upward push force from soil on the foundation must be considered in design.",note:""},
+  {vi:"Bỏ sót lớp chống thấm sẽ làm hỏng kết cấu về lâu dài.",      en:"To overlook the waterproofing layer will damage the structure long-term.",note:""},
+  {vi:"Dấu chân máy đào để lại trên đất cho biết sức nặng của nó.",  en:"The footprint left by the excavator shows its weight on the ground.",note:""},
+  {vi:"Hiểu sai địa tầng đất dẫn đến thiết kế móng sai lầm.",       en:"Misunderstood soil stratigraphy leads to incorrect foundation design.",note:""},
+  {vi:"Cọc gỗ tròn đường kính 20-30cm phổ biến ở vùng ven biển.",   en:"Round wooden piles 20-30cm in diameter are common in coastal areas.",note:""},
+  {vi:"Đầy đủ tài liệu khảo sát trước khi bắt đầu thiết kế.",       en:"Full survey documentation is needed before starting design.",    note:""},
+  {vi:"Lực kéo xuống của cọc trong đất sét mềm được gọi là kéo âm.", en:"Downward pull on a pile in soft clay is called negative skin friction.",note:""},
+  {vi:"Nhìn lại toàn bộ thiết kế một lần trước khi trình duyệt.",    en:"Look back over the entire design once before submission.",        note:""},
+  {vi:"Một bước chân sai trong thi công có thể gây lãng phí lớn.",  en:"One wrong foot in construction can cause major waste.",           note:""},
+  {vi:"Đặt thiết bị quan trắc trước khi bắt đầu thi công đào.",      en:"Put monitoring equipment in place before excavation begins.",    note:""},
+  {vi:"Đẩy cấu kiện vào đúng vị trí bằng kích thủy lực nhỏ.",       en:"Push the element into position with a small hydraulic jack.",    note:""},
+  {vi:"Móc cáp vào điểm cẩu đã được đánh dấu trên cấu kiện.",       en:"Hook the cable onto the marked lifting point on the element.",   note:""},
+  {vi:"Gỗ bị mục là nguy cơ đối với ổn định công trình gỗ cũ.",     en:"Rotten wood is a risk to the stability of old timber structures.",note:""},
+  {vi:"Kéo và đẩy là hai thành phần lực cơ bản trong cơ học.",       en:"Pull and push are two basic force components in mechanics.",     note:""},
+];
+
+const grid=document.getElementById('words-grid');
+words.forEach(w=>{
+  const c=document.createElement('div');c.className='word-card';
+  c.innerHTML=`<div class="play-btn">▶</div><div class="word-info"><div class="word-en">${w.en}<span class="word-ipa-small"> ${w.ipa}</span><span class="word-highlight"> /ʊ/</span></div><div class="word-vi">${w.vi}</div></div>`;
+  c.onclick=()=>speakText(w.en);grid.appendChild(c);
+});
+let correctCount=0;
+const list=document.getElementById('exercise-list');
+exercises.forEach((ex,i)=>{
+  const div=document.createElement('div');div.className='ex-card';
+  div.innerHTML=`<div class="ex-header"><div class="ex-num">${String(i+1).padStart(2,'0')}</div><div class="ex-vi">${ex.vi}</div></div>
+    <div class="ex-input-row">
+      <input class="ex-input" id="input-${i}" type="text" placeholder="Nhập bản dịch tiếng Anh..." onkeydown="if(event.key==='Enter')checkAnswer(${i})">
+      <button class="check-btn" id="btn-${i}" onclick="checkAnswer(${i})">Kiểm tra</button>
+      <button class="speak-btn" id="speak-${i}" onclick="speakText('${ex.en.replace(/'/g,"\\'")}')">🔊 Nghe</button>
+    </div>
+    <div class="ex-answer" id="answer-${i}"><div class="answer-en">✓ ${ex.en}</div>${ex.note?`<div class="answer-hint">${ex.note}</div>`:''}</div>`;
+  list.appendChild(div);
+});
+function normalize(s){return s.toLowerCase().replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();}
+function checkAnswer(i){
+  const ex=exercises[i],input=document.getElementById(`input-${i}`),card=input.closest('.ex-card');
+  const ans=document.getElementById(`answer-${i}`),btn=document.getElementById(`btn-${i}`),sp=document.getElementById(`speak-${i}`);
+  ans.classList.add('visible');sp.classList.add('visible');btn.disabled=true;input.disabled=true;
+  if(normalize(input.value)===normalize(ex.en)){card.classList.add('correct');input.classList.add('correct');correctCount++;}
+  else{card.classList.add('wrong');input.classList.add('wrong');}
+  updateProgress();
+}
+function updateProgress(){
+  const done=document.querySelectorAll('.ex-card.correct,.ex-card.wrong').length,total=exercises.length;
+  document.getElementById('progress-fill').style.width=Math.round(done/total*100)+'%';
+  document.getElementById('progress-label').textContent=`${done} / ${total}`;
+  document.getElementById('score-label').textContent=`${correctCount} / ${done} đúng`;
+}
+function speakText(t){if(!window.speechSynthesis)return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=0.88;window.speechSynthesis.speak(u);}
+</script>
+</body>
+</html>
